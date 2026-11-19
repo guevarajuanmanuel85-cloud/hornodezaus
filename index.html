@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Horno de ZAUS</title>
+<meta name="description" content="El Horno de ZAUS: pastelería por encargo. Cookies XL, postres, pan dulce y casitas para decorar. Pedí por WhatsApp y retirá en ZAUS, Lascano 5248, Monte Castro.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Horno de ZAUS · Hacé tu pedido">
+<meta property="og:description" content="Pan dulce, cookies XL, postres y casitas para decorar. Pedí por WhatsApp y retirá en ZAUS, Monte Castro.">
+<meta property="og:image" content="https://guevarajuanmanuel85-cloud.github.io/hornodezaus/pd-duo.jpg">
+<meta property="og:url" content="https://guevarajuanmanuel85-cloud.github.io/hornodezaus/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3B2418">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Pacifico&family=Grandstander:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap">
+<style>
+:root {
+  --brown: #3B2418; --cream: #F4EBE0; --cream-2: #FBF5EC;
+  --pink: #E8AAB0; --pink-d: #C8707E; --gold: #B98A3E; --gold-d: #8E6A2C;
+  --ink: #3B2418; --muted: #87705F; --line: rgba(59,36,24,.16); --scrim: rgba(40,24,16,.5);
+  --f-serif: "Fraunces", Georgia, serif; --f-script: "Pacifico", cursive; --f-hand: "Grandstander", "Comic Sans MS", cursive; --f-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; padding-top: env(safe-area-inset-top, 0px); }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: 560px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 36px; }
+.pill { display: inline-block; padding: 7px 16px; border-radius: 999px; background: var(--pink); color: var(--brown); font-weight: 800; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.pill.gold { background: var(--gold); color: var(--cream-2); }
+.kicker { font-family: var(--f-hand); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; color: var(--gold-d); }
+.dots { display: inline-flex; gap: 6px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+h2 { font-family: var(--f-serif); font-weight: 900; font-size: 38px; line-height: 1; margin: 0; letter-spacing: -.02em; }
+h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d); letter-spacing: 0; font-size: .92em; }
+.btn { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 52px; padding: 12px 18px; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; border: 1.5px solid currentColor; background: transparent; width: 100%; transition: transform .15s ease; }
+.btn:active { transform: scale(.98); }
+.btn.pink { background: var(--pink); color: var(--brown); border-color: var(--pink); }
+.btn.dark { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+.btn svg { width: 17px; height: 17px; flex: none; }
+.btn[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+.btn:focus-visible, .add:focus-visible, .qty button:focus-visible, .nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Portada */
+.hero { background: var(--brown); color: var(--cream); position: relative; overflow: hidden; padding-block: 40px 36px; }
+.hero::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -160px; top: -150px; background: radial-gradient(circle, rgba(185,138,62,.35), transparent 70%); }
+.spark { position: absolute; color: var(--pink); font-size: 26px; line-height: 1; }
+.sun { position: absolute; color: var(--gold); font-size: 34px; line-height: 1; }
+.hero .wrap { position: relative; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.logo { display: grid; justify-items: center; gap: 12px; line-height: 1; }
+.mark { width: 104px; height: 104px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; align-content: center; gap: 7px; box-shadow: 0 0 0 4px rgba(244,235,224,.12); }
+.mark .h { font-family: var(--f-serif); font-weight: 800; font-size: 60px; line-height: .8; color: var(--brown); }
+.mark .dots i { width: 12px; height: 12px; }
+.hero .kicker { color: var(--gold); font-size: 16px; }
+.hero h1 { font-family: var(--f-script); font-weight: 400; color: var(--pink); font-size: 50px; line-height: 1.15; margin: -4px 0 0; }
+.hero p.sub { color: rgba(244,235,224,.85); font-size: 16px; }
+.hero-photo { width: 100%; border-radius: 22px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 70%; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.cta { display: grid; gap: 10px; width: 100%; }
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.nav a { text-decoration: none; border: 1px solid rgba(244,235,224,.3); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--cream); }
+.promo { background: var(--pink); color: var(--brown); border-radius: 18px; padding: 14px 18px; font-size: 15px; text-align: left; width: 100%; }
+
+/* Portadas de sección */
+.cover { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3.4; background: var(--brown); color: var(--cream); }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,24,16,.25) 0%, transparent 30%, transparent 45%, rgba(59,36,24,.95) 100%); }
+.cover .num { position: absolute; top: 14px; right: 18px; z-index: 1; font-family: var(--f-hand); font-weight: 700; font-size: 18px; }
+.cover .txt { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 1; }
+.cover .kicker { color: var(--gold); }
+.cover .t { font-family: var(--f-script); color: var(--pink); font-size: 52px; line-height: 1.2; }
+
+/* Listas tipo catálogo */
+.head { margin: 28px 0 4px; display: grid; gap: 6px; }
+.list { margin-top: 6px; }
+.row { padding-block: 14px; border-bottom: 1px dotted rgba(59,36,24,.35); display: grid; gap: 8px; }
+.row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.row b { font-weight: 800; font-size: 18px; letter-spacing: -.01em; line-height: 1.2; }
+.row .p { font-weight: 800; font-size: 19px; color: var(--pink-d); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.old { color: var(--muted); font-weight: 600; font-size: .78em; text-decoration-thickness: 2px; }
+.prepill { justify-self: start; background: var(--pink); color: var(--brown); border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+.row .d { color: #5E4A3D; font-size: 14.5px; line-height: 1.4; }
+.row .act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: var(--pink); color: var(--brown); padding: 3px 9px; border-radius: 999px; }
+.tag.gold { background: var(--gold); color: var(--cream-2); }
+.add { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 500; min-height: 34px; transition: border-color .15s, background .15s; }
+.add:hover { border-color: var(--pink-d); }
+.add .plus { font-family: var(--f-serif); font-size: 18px; line-height: 1; color: var(--pink-d); }
+.add.done { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+.add.done .plus { color: var(--pink); }
+.photo { width: 100%; border-radius: 20px; margin-top: 18px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+.note b { color: var(--ink); }
+
+/* Pan dulce */
+.gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 0 max(20px, env(safe-area-inset-left, 0px)) 8px; scrollbar-width: none; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery figure { margin: 0; flex: 0 0 auto; width: min(72vw, 300px); scroll-snap-align: center; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--brown); }
+.gallery video, .gallery img { width: 100%; height: 100%; object-fit: cover; }
+.gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 16px 16px; background: linear-gradient(transparent, rgba(40,24,16,.9)); color: var(--cream); display: grid; gap: 4px; justify-items: start; }
+.gallery figcaption .kicker { color: var(--gold); font-size: 13px; }
+.gallery figcaption b { font-family: var(--f-script); font-weight: 400; color: var(--pink); font-size: 34px; line-height: 1.2; }
+.swipe { text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
+.cards { display: grid; gap: 12px; margin-top: 12px; }
+.card { background: var(--cream-2); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.card .in { padding: 16px 18px 18px; display: grid; gap: 8px; }
+.card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card b { font-family: var(--f-serif); font-weight: 800; font-size: 22px; line-height: 1.1; }
+.card .p { font-weight: 800; font-size: 20px; color: var(--pink-d); white-space: nowrap; }
+.card .d { color: #5E4A3D; font-size: 14.5px; }
+.card .add { background: var(--brown); color: var(--cream); border-color: var(--brown); justify-self: start; padding: 8px 18px; }
+.card .add .plus { color: var(--pink); }
+.video { margin: 20px auto 0; border-radius: 22px; overflow: hidden; aspect-ratio: 9 / 16; width: 100%; max-width: 340px; background: var(--cream-2); box-shadow: 0 0 0 1px var(--line); }
+.video video { width: 100%; height: 100%; object-fit: cover; }
+
+/* Cómo pedís */
+.how { background: var(--brown); color: var(--cream); }
+.how .kicker { color: var(--pink); }
+.how h2 { color: var(--cream); margin-top: 6px; }
+.step { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding-block: 16px; border-top: 1px solid rgba(244,235,224,.2); }
+.step:first-of-type { margin-top: 18px; }
+.step .n { font-family: var(--f-serif); font-weight: 900; font-size: 52px; line-height: 1; color: var(--gold); }
+.step b { font-weight: 800; font-size: 19px; display: block; }
+.step span { color: rgba(244,235,224,.8); font-size: 14.5px; }
+.how .promo { margin-top: 18px; }
+.biz { background: var(--pink); border-radius: 22px; padding: 24px 20px; display: grid; gap: 12px; }
+.biz h2 { font-size: 30px; }
+.where { display: grid; gap: 12px; }
+.addr { font-family: var(--f-serif); font-weight: 900; font-size: 30px; line-height: 1.1; }
+.small { color: var(--muted); font-size: 13.5px; }
+.site-foot { background: var(--brown); color: var(--cream); text-align: center; padding: 36px 20px 130px; display: grid; gap: 10px; justify-items: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.site-foot a { text-decoration: none; }
+.site-foot .mark { width: 72px; height: 72px; } .site-foot .mark .h { font-size: 42px; } .site-foot .mark .dots i { width: 8px; height: 8px; } .site-foot .mark .dots { gap: 4px; }
+
+/* Barra y comanda */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.bar button { max-width: 560px; margin: 0 auto; width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--pink); color: var(--brown); font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 10px 28px rgba(59,36,24,.28); }
+.bar .tot { font-variant-numeric: tabular-nums; letter-spacing: .02em; font-size: 15px; }
+.toast { position: fixed; left: 0; right: 0; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 16; padding: 0 16px; }
+.toast > div { max-width: 560px; margin: 0 auto; background: var(--brown); color: var(--cream); border-radius: 14px; padding: 12px 16px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.sheet { position: fixed; inset: 0; z-index: 30; background: var(--scrim); display: flex; align-items: flex-end; justify-content: center; }
+.panel { background: var(--cream); width: 100%; max-width: 580px; max-height: 92%; overflow: auto; border-radius: 22px 22px 0 0; padding: 22px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); display: grid; gap: 16px; }
+@media (min-width: 640px) { .sheet { align-items: center; } .panel { border-radius: 22px; max-height: 88%; } }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.panel-head h2 { font-size: 30px; }
+.close { border: 1px solid var(--line); background: transparent; border-radius: 999px; width: 38px; height: 38px; }
+.oid { font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+.line { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 4px 12px; align-items: center; padding-block: 12px; border-top: 1px dotted var(--line); }
+.line:last-child { border-bottom: 1px dotted var(--line); }
+.qty { display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.qty button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: transparent; line-height: 1; }
+.qty span { min-width: 18px; text-align: center; }
+.line-price { color: var(--pink-d); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.line-price.tbc { color: var(--gold-d); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.line-note { grid-column: 2 / 4; width: 100%; border: 0; border-bottom: 1px dashed var(--line); background: transparent; font: inherit; font-size: 13.5px; color: var(--ink); padding: 2px 0; }
+.empty { color: var(--muted); font-size: 14px; padding-block: 8px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--cream-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; width: 100%; }
+.field textarea { min-height: 64px; resize: vertical; }
+.field small { color: var(--muted); font-size: 12.5px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sums { display: grid; gap: 6px; border-top: 2px solid var(--brown); padding-top: 12px; }
+.sums div { display: flex; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
+.sums .disc { color: var(--pink-d); font-size: 14.5px; }
+.sums .tot span:first-child { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.sums .tot span:last-child { font-family: var(--f-serif); font-weight: 900; font-size: 30px; }
+.sums .sena { background: var(--pink); border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+.tbcnote { color: var(--gold-d); font-size: 13px; }
+.err { color: var(--pink-d); font-size: 13.5px; min-height: 1em; }
+.fine { color: var(--muted); font-size: 12.5px; text-align: center; }
+.preview { white-space: pre-wrap; font-size: 12.5px; background: var(--cream-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0; max-height: 200px; overflow: auto; font-family: ui-monospace, Menlo, monospace; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .add { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="spark" style="left:22px;top:30px">✦</span>
+  <span class="sun" style="right:28px;top:110px" aria-hidden="true">✺</span>
+  <div class="wrap">
+    <div class="logo" aria-label="El Horno de ZAUS"><span class="mark" aria-hidden="true"><span class="h">h</span><span class="dots"><i></i><i></i><i></i></span></span></div>
+    <p class="kicker">El Horno de ZAUS</p>
+    <h1>Hacé tu pedido</h1>
+    <p class="sub">Pastelería por encargo · Navidad 2026</p>
+    <img class="hero-photo" src="pd-duo.jpg" alt="Dos pan dulces de El Horno de ZAUS: uno bañado en chocolate blanco con pistachos y otro bañado en chocolate semiamargo con avellanas caramelizadas">
+    <nav class="nav" aria-label="Secciones">
+      <a href="#cookies">Cookies</a><a href="#postres">Postres</a><a href="#pan-dulce">Pan dulce</a><a href="#decorar">Para decorar</a>
+    </nav>
+    <div class="promo"><b>Preventa Navidad:</b> 15% off en casitas y precios especiales en pan dulce reservando antes del 30/11. Todos los pedidos, con 48 h de anticipación.</div>
+    <div class="cta">
+      <a class="btn pink" href="#cookies">Armá tu pedido</a>
+      <a class="btn" style="color:var(--cream)" href="#como-pedis">Cómo pedís</a>
+    </div>
+  </div>
+</header>
+
+<section class="wrap band" id="cookies">
+  <div class="cover"><img src="cookie-cut.jpg" alt="Cookie XL partida al medio, con chocolate derretido adentro"><span class="num">01</span><div class="txt"><p class="kicker">Gigantes y rellenas</p><p class="t">Cookies</p></div></div>
+  <div class="head"><h2>Cookies <span class="script">XL</span></h2><p class="kicker">Sueltas · 130 g</p></div>
+  <div class="list" data-group="cookies"></div>
+  <div class="video"><video src="cookies.mp4" poster="cookies-poster.jpg" autoplay muted loop playsinline aria-label="Cookies de El Horno de ZAUS: pistacho y frambuesa, Ferrero, red velvet y Kinder"></video></div>
+  <div class="head"><h2>Cajas de <span class="script">cookies</span></h2><p class="kicker">Para regalar</p></div>
+  <div class="list" data-group="cajas"></div>
+  <p class="note">Todas las cajas van con sticker. <b>¿Querés armarla con tus sabores?</b> Las hacemos personalizadas: contalo en las aclaraciones del pedido.</p>
+  <img class="photo" src="cookies-row.jpg" alt="Cuatro cookies sobre una rejilla: Ferrero, pistacho, red velvet y Kinder" loading="lazy">
+</section>
+
+<section class="wrap band" id="postres" style="padding-top:8px">
+  <div class="cover"><img src="cheesecake.jpg" alt="Cheesecake de pistacho con ganache de pistacho y pistachos picados" loading="lazy"><span class="num">02</span><div class="txt"><p class="kicker">Cheesecakes, vasitos y más</p><p class="t">Postres</p></div></div>
+  <div class="head"><h2>Postres <span class="script">y más</span></h2></div>
+  <div class="list" data-group="postres"></div>
+  <img class="photo" src="postres-plato.jpg" alt="Alfajor marplatense, cheesecake de pistacho y cookie Kinder en platos" loading="lazy">
+  <div class="head"><h2>Budines <span class="script">y tortas</span></h2><p class="kicker">Budines · precio según tamaño</p></div>
+  <div class="list" data-group="budines"></div>
+  <div class="head" style="margin-top:22px"><p class="kicker">Tortas a pedido</p></div>
+  <div class="list" data-group="tortas"></div>
+</section>
+
+<section class="wrap band" id="pan-dulce" style="padding-top:8px">
+  <div class="gallery" aria-label="Fotos y videos del pan dulce">
+    <figure><img src="pd-duo.jpg" alt="Pan dulce de pistacho y pan dulce de Nutella con sus cajas navideñas" loading="lazy" style="object-position:50% 60%"><span class="num" style="position:absolute;top:14px;right:18px;color:var(--cream);font-family:var(--f-hand);font-weight:700;font-size:18px">03</span><figcaption><span class="kicker">Simples y rellenos</span><b>Pan dulce</b></figcaption></figure>
+    <figure><video src="pd-nutella.mp4" poster="pd-nutella-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce relleno de Nutella, bañado en chocolate semiamargo con avellanas caramelizadas"></video><figcaption><span class="kicker">Relleno · 700 g</span><b>Nutella</b></figcaption></figure>
+    <figure><video src="pd-pistacho.mp4" poster="pd-pistacho-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce bañado en chocolate blanco con pistachos"></video><figcaption><span class="kicker">Chocolate blanco</span><b>Pistacho</b></figcaption></figure>
+    <figure><img src="pd-nutella-foto.jpg" alt="Pan dulce de Nutella con las cajas navideñas atrás" loading="lazy"><figcaption><span class="kicker">Todos en caja navideña</span><b>Para regalar</b></figcaption></figure>
+  </div>
+  <p class="swipe">Deslizá para ver más →</p>
+  <div class="head"><h2>Pan <span class="script">dulce</span></h2><p class="kicker">Simples · 500 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
+  <div class="list" data-group="pdsimples"></div>
+  <div class="head"><h2>Pan dulce <span class="script">relleno</span></h2><p class="kicker">Rellenos · 700 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
+  <div class="cards" data-group="pdrellenos"></div>
+  <p class="note"><b>Todos en caja navideña.</b></p>
+</section>
+
+<section class="wrap band" id="decorar" style="padding-top:8px">
+  <div class="cover"><img src="casita.jpg" alt="Casita de jengibre decorada con glasé y confites de colores" loading="lazy"><span class="num">04</span><div class="txt"><p class="kicker">Casitas y galletitas</p><p class="t">Para decorar</p></div></div>
+  <div class="head"><h2>Para <span class="script">decorar</span></h2><p class="kicker">Kit casita de jengibre</p><p class="row d" style="border:0;padding:0">7 piezas horneadas + arbolito, glasé blanco, rojo y verde, confites, granas e instrucciones. A mayor tamaño, más glasé y confites.</p></div>
+  <div class="list" data-group="casitas"></div>
+  <div class="head" style="margin-top:22px"><p class="kicker">Galletitas navideñas</p></div>
+  <div class="list" data-group="galletitas"></div>
+</section>
+
+<section class="how band" id="como-pedis">
+  <div class="wrap">
+    <p class="kicker">¿Cómo pedís?</p>
+    <h2>Hacé tu pedido</h2>
+    <div class="step"><span class="n">1</span><div><b>Armalo acá y mandalo por WhatsApp</b><span>Con 48 h de anticipación. Sumá lo que quieras y se abre WhatsApp con el pedido escrito.</span></div></div>
+    <div class="step"><span class="n">2</span><div><b>Reservá con el 50%</b><span>Y el resto, cuando retirás.</span></div></div>
+    <div class="step"><span class="n">3</span><div><b>Retirá en ZAUS</b><span>Lascano 5248, Monte Castro.</span></div></div>
+    <div class="promo"><b>Preventa Navidad:</b> 15% off en casitas y precios especiales en pan dulce reservando antes del 30/11. Todos los pedidos, con 48 h de anticipación.</div>
+  </div>
+</section>
+
+<section class="wrap band" id="empresas">
+  <div class="biz">
+    <span class="pill gold" style="justify-self:start">Regalos y empresas</span>
+    <h2>Una tanda para tu equipo</h2>
+    <p>Cajas de fin de año con pan dulce, cookies y lo que quieras sumar. Contanos cuántas necesitás y te pasamos presupuesto.</p>
+    <button type="button" class="btn dark add" data-k="empresas">Pedir presupuesto <span class="plus">+</span></button>
+  </div>
+</section>
+
+<section class="wrap band" id="donde" style="padding-top:0">
+  <div class="where">
+    <p class="kicker">Dónde retirás</p>
+    <p class="addr">En ZAUS, Lascano 5248, Monte Castro</p>
+    <p class="small">Esquina pasaje José Verdi, a una cuadra de Av. Álvarez Jonte. Solo retiro en el local.</p>
+    <a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=ZAUS%20Lascano%205248%20Monte%20Castro%20CABA" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Cómo llegar
+    </a>
+    <a class="btn" href="#" id="waTop" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+      Consultas por WhatsApp
+    </a>
+    <p class="small">WhatsApp: <span style="user-select:all;color:var(--ink);font-weight:700">11 3000-1304</span></p>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <span class="mark" aria-hidden="true"><span class="h">h</span><span class="dots"><i></i><i></i><i></i></span></span>
+  <a href="https://www.instagram.com/hornodezaus/" target="_blank" rel="noopener">@hornodezaus · Pedidos por WhatsApp</a>
+  <span>Retiro en ZAUS · Lascano 5248, Monte Castro</span>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden><div id="toastText"></div></div>
+<div class="bar" id="bar" hidden><button type="button" id="openSheet"><span>Ver pedido · <span id="barCount">0</span></span><span class="tot" id="barTotal">$0</span></button></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="panel-head">
+      <div><h2 id="sheetTitle">Tu pedido</h2><span class="oid" id="orderId"></span></div>
+      <button class="close" id="closeSheet" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="lines"></div>
+    <div class="field"><label for="name">Tu nombre</label><input id="name" autocomplete="name" placeholder="Ej: Sofi García"></div>
+    <div class="two">
+      <div class="field"><label for="day">Día de retiro</label><select id="day"></select></div>
+      <div class="field"><label for="slot">Horario</label><select id="slot">
+        <option>10 a 14 h</option><option>14 a 18 h</option><option>18 a 22 h</option>
+      </select></div>
+    </div>
+    <p class="small">Todos los pedidos, con 48 h de anticipación.</p>
+    <div class="field"><label for="pay">Seña del 50%</label><select id="pay">
+      <option>Transferencia / Mercado Pago</option>
+      <option>Efectivo en el local</option>
+    </select><small>Reservás con el 50% y el resto lo pagás cuando retirás.</small></div>
+    <div class="field"><label for="notes">Aclaraciones</label><textarea id="notes" placeholder="Sabores de tu caja personalizada, dedicatoria, cantidad de cajas, etc."></textarea></div>
+    <div class="sums" id="sums"></div>
+    <p class="tbcnote" id="tbcNote" hidden>Hay productos con precio a consultar: te lo pasamos por WhatsApp.</p>
+    <div class="err" id="err" role="alert"></div>
+    <a class="btn pink" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+      Enviar pedido por WhatsApp
+    </a>
+    <button class="btn" id="copy" type="button">Copiar pedido</button>
+    <pre class="preview" id="preview" hidden></pre>
+    <p class="fine">Retiro en ZAUS, Lascano 5248. El pedido queda confirmado cuando te respondemos por WhatsApp y recibimos la seña.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ====== CONFIGURACIÓN ====== */
+  var WA = "5491130001304";          // WhatsApp de El Horno: 11 3000-1304
+  var LEAD_DAYS = 2;                 // días mínimos de anticipación
+  var PROMO_UNTIL = [2026, 11, 30];  // 15% off en casitas reservando hasta esta fecha
+  var PROMO_PCT = 15;
+  var LAST_DAY = [2026, 12, 31];     // último día de retiro ofrecido
+
+  // Cada producto: { n: nombre, d: descripción, p: precio (0 = consultar), t: texto si no hay precio, img, xmas: navideño, casita: entra en la promo, tag }
+  var G = {
+    cookies: [
+      { n: "Cookie Kinder", s: "Kinder", d: "Chips de chocolate con leche y blanco, tiras de los dos chocolates y barrita Kinder.", p: 5000 },
+      { n: "Cookie Red Velvet", s: "Red Velvet", d: "Masa red velvet con chips de chocolate blanco y tiras de chocolate blanco.", p: 5000 },
+      { n: "Cookie Ferrero", s: "Ferrero", d: "Masa de chocolate con avellanas, tiras de Nutella, avellanas y un Ferrero Rocher.", p: 5000 },
+      { n: "Cookie Pistacho", s: "Pistacho", d: "Masa con pistachos y chocolate blanco; ganache de pistacho, mermelada de frambuesa y pistachos.", p: 6000 },
+      { n: "Cookie rellena de Nutella", s: "Rellena de Nutella", d: "Chips de chocolate con leche y semiamargo, corazón de Nutella.", p: 5500 },
+      { n: "Cookie Ferrero rellena de Nutella", s: "Ferrero rellena de Nutella", d: "Masa de chocolate con avellanas y corazón de Nutella.", p: 5500 }],
+    cajas: [
+      { n: "Caja x3 cookies", s: "Caja x3", d: "1 Kinder, 1 Ferrero y 1 Red Velvet.", p: 16000 },
+      { n: "Caja x6 cookies", s: "Caja x6", d: "2 Kinder, 2 Ferrero, 1 Red Velvet y 1 Pistacho.", p: 32000 },
+      { n: "Caja x12 cookies", s: "Caja x12", d: "4 Kinder, 4 Ferrero, 2 Red Velvet y 2 Pistacho.", p: 60000 },
+      { n: "Box degustación", d: "Una cookie de cada sabor: Kinder, Red Velvet, Ferrero, Pistacho, Rellena de Nutella y Ferrero rellena.", p: 32000 }],
+    postres: [
+      { n: "Cheesecake de pistacho", d: "Base de cookie de chocolate blanco, cheesecake de pistacho, ganache de pistacho y pistachos.", p: 12500 },
+      { n: "Cheesecake de frutos rojos", d: "Base clásica, cheesecake horneado y cobertura de frutos rojos.", p: 11000 },
+      { n: "Tiramisú en vasito", d: "200 g · mascarpone, vainillas, café y cacao.", p: 7000 },
+      { n: "Chocotorta en vasito", d: "200 g · Chocolinas, dulce de leche y queso crema.", p: 7000 },
+      { n: "Alfajores marplatenses x6", d: "Tapitas de chocolate, dulce de leche y baño semiamargo.", p: 19000 }],
+    budines: [
+      { n: "Budín de chocolate y nueces", s: "Chocolate y nueces", d: "", p: 0, t: "Consultar" },
+      { n: "Budín de chocolate con chips", s: "Chocolate con chips", d: "Con cobertura de chocolate.", p: 0, t: "Consultar" },
+      { n: "Budín de chips de chocolate", s: "Chips de chocolate", d: "Bañado en chocolate.", p: 0, t: "Consultar" },
+      { n: "Budín de naranja", s: "Naranja", d: "Con glasé.", p: 0, t: "Consultar" },
+      { n: "Budín de limón y amapolas", s: "Limón y amapolas", d: "Con glasé.", p: 0, t: "Consultar" }],
+    tortas: [
+      { n: "Torta a pedido", s: "Tortas", d: "Elegí tamaño y relleno y te pasamos el precio.", p: 0, t: "A cotizar" }],
+    pdsimples: [
+      { n: "Pan dulce chips de chocolate (500 g)", s: "Chips de chocolate", d: "Baño de chocolate y chips.", p: 20000, pre: 18000, xmas: 1 },
+      { n: "Pan dulce chips y frutos secos (500 g)", s: "Chips y frutos secos", d: "Baño de chocolate y frutos secos.", p: 20000, pre: 18000, xmas: 1 },
+      { n: "Pan dulce naranja y chocolate (500 g)", s: "Naranja y chocolate", d: "Baño de chocolate y naranja confitada.", p: 20000, pre: 18000, xmas: 1 },
+      { n: "Pan dulce frutos secos (500 g)", s: "Frutos secos", d: "Glasé y frutos secos.", p: 20000, pre: 18000, xmas: 1 },
+      { n: "Pan dulce frutos secos y frutas abrillantadas (500 g)", s: "Frutos secos y frutas abrillantadas", d: "Glasé y frutos secos.", p: 20000, pre: 18000, xmas: 1 },
+      { n: "Pan dulce pistacho y chocolate blanco (500 g)", s: "Pistacho y chocolate blanco", d: "Baño de chocolate blanco y pistachos.", p: 25000, pre: 23000, xmas: 1 }],
+    pdrellenos: [
+      { n: "Pan dulce relleno de Nutella (700 g)", s: "Nutella", d: "Chips y avellanas, ganache de Nutella, baño semiamargo y avellanas caramelizadas.", p: 29000, pre: 27000, xmas: 1, img: "pd-nutella-card.jpg" },
+      { n: "Pan dulce relleno de chocolate (700 g)", s: "Chocolate", d: "Chips de chocolate, ganache de chocolate, baño semiamargo y más chips.", p: 27000, pre: 25000, xmas: 1 },
+      { n: "Pan dulce relleno de pistacho (700 g)", s: "Pistacho", d: "Pistachos y chocolate blanco, ganache de pistacho, baño de chocolate blanco y pistachos.", p: 34000, pre: 32000, xmas: 1, img: "pd-pistacho-card.jpg" },
+      { n: "Pan dulce relleno de dulce de leche (700 g)", s: "Dulce de leche", d: "Frutos secos, relleno de dulce de leche, glasé y frutos secos.", p: 27000, pre: 25000, xmas: 1 }],
+    casitas: [
+      { n: "Kit casita de jengibre chica", s: "Casita chica", d: "", p: 12000, xmas: 1, casita: 1 },
+      { n: "Kit casita de jengibre mediana", s: "Casita mediana", d: "", p: 16000, xmas: 1, casita: 1 },
+      { n: "Kit casita de jengibre grande", s: "Casita grande", d: "", p: 20000, xmas: 1, casita: 1 }],
+    galletitas: [
+      { n: "Caja x6 galletitas para decorar", s: "Caja x6 para decorar", d: "6 galletitas con motivos navideños, glasé, confites y granas.", p: 7000, xmas: 1 },
+      { n: "Caja x12 galletitas para decorar", s: "Caja x12 para decorar", d: "12 galletitas, glasé, confites y granas.", p: 12000, xmas: 1 },
+      { n: "+6 galletitas con tu casita", d: "Agregado al kit de casita.", p: 5000, xmas: 1 },
+      { n: "Caja x6 galletitas decoradas", d: "Listas para regalar.", p: 9000, xmas: 1 },
+      { n: "Kit arbolito para decorar", d: "", p: 3500, xmas: 1 }],
+    empresas: [ { n: "Cajas para empresas / regalos", d: "", p: 0, t: "A cotizar" } ]
+  };
+  /* =========================== */
+
+  var $ = function (s) { return document.querySelector(s); };
+  var fmt = function (n) { return "$" + Math.round(n).toLocaleString("es-AR"); };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var BY = {};
+  Object.keys(G).forEach(function (g) { G[g].forEach(function (it, i) { it.k = g + "-" + i; BY[it.k] = it; }); });
+  var cart = (store.get("horno_cart3") || []).filter(function (l) { return BY[l.k]; });
+  var newId = function () { return "H-" + Math.floor(1000 + Math.random() * 9000); };
+  var orderId = store.get("horno_oid") || newId();
+
+  function baToday() {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/Argentina/Buenos_Aires", year: "numeric", month: "numeric", day: "numeric" })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return new Date(+p.year, +p.month - 1, +p.day);
+  }
+  var D = function (a) { return new Date(a[0], a[1] - 1, a[2]); };
+  var promoOn = baToday() <= D(PROMO_UNTIL);
+
+  function price(it) { return promoOn && it.pre ? it.pre : it.p; }
+  $("#waTop").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("¡Hola El Horno de ZAUS! Quería hacer una consulta.");
+
+  /* ---- render del catálogo ---- */
+  function priceTxt(it) { if (!it.p) return it.t || "Consultar"; return (promoOn && it.pre ? '<s class="old">' + fmt(it.p) + '</s> ' : "") + fmt(price(it)); }
+  function addBtn(it, big) { return '<button type="button" class="add" data-k="' + it.k + '" aria-label="Sumar ' + esc(it.n) + '">' + (big ? "Sumar al pedido" : "Sumar") + ' <span class="plus">+</span></button>'; }
+  document.querySelectorAll("[data-group]").forEach(function (el) {
+    var g = el.dataset.group, cards = el.classList.contains("cards");
+    el.innerHTML = G[g].map(function (it) {
+      var title = esc(it.s || it.n);
+      var promo = it.casita && promoOn ? '<span class="tag">' + PROMO_PCT + '% off preventa</span>' : '';
+      if (cards) return '<article class="card">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.n) + '" loading="lazy">' : '') +
+        '<div class="in"><div class="top"><b>' + title + '</b><span class="p">' + priceTxt(it) + '</span></div><p class="d">' + esc(it.d) + '</p>' + addBtn(it, true) + '</div></article>';
+      return '<div class="row"><div class="top"><b>' + title + '</b><span class="p">' + priceTxt(it) + '</span></div>' + (it.d ? '<p class="d">' + esc(it.d) + '</p>' : '') +
+        '<div class="act">' + addBtn(it) + promo + '</div></div>';
+    }).join("");
+  });
+
+  if (promoOn) document.querySelectorAll("[data-pre]").forEach(function (e) { e.hidden = false; });
+  var toastTimer;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".add"); if (!b || !b.dataset.k) return;
+    var it = BY[b.dataset.k], ex = cart.find(function (l) { return l.k === it.k; });
+    if (ex) ex.qty++; else cart.push({ k: it.k, qty: 1, note: "" });
+    b.classList.add("done"); setTimeout(function () { b.classList.remove("done"); }, 600);
+    save(); render();
+    $("#toastText").textContent = "Sumaste " + it.n + ".";
+    $("#toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { $("#toast").hidden = true; }, 2200);
+  });
+
+  /* ---- días de retiro ---- */
+  var DN = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  function hasXmas() { return cart.some(function (l) { return BY[l.k].xmas; }); }
+  function fillDays() {
+    var sel = $("#day"), prev = sel.value, t = baToday(), from = new Date(t); from.setDate(t.getDate() + LEAD_DAYS);
+    
+    var to = D(LAST_DAY), min = new Date(from); min.setDate(from.getDate() + 21); if (to < min) to = min;
+    sel.innerHTML = "";
+    for (var d = new Date(from); d <= to; d.setDate(d.getDate() + 1)) {
+      var o = document.createElement("option");
+      o.value = o.textContent = DN[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1);
+      sel.appendChild(o);
+    }
+    if ([].some.call(sel.options, function (o) { return o.value === prev; })) sel.value = prev;
+  }
+
+  /* ---- comanda ---- */
+  function save() { store.set("horno_cart3", cart); store.set("horno_oid", orderId); }
+  function sub() { return cart.reduce(function (s, l) { return s + price(BY[l.k]) * l.qty; }, 0); }
+  function disc() { return promoOn ? cart.reduce(function (s, l) { var it = BY[l.k]; return s + (it.casita ? it.p * l.qty * PROMO_PCT / 100 : 0); }, 0) : 0; }
+  function total() { return sub() - disc(); }
+  function count() { return cart.reduce(function (s, l) { return s + l.qty; }, 0); }
+  function hasTbc() { return cart.some(function (l) { return !BY[l.k].p; }); }
+  function render() {
+    $("#bar").hidden = cart.length === 0;
+    $("#barCount").textContent = count();
+    $("#barTotal").textContent = fmt(total()) + (hasTbc() ? " +" : "");
+    $("#orderId").textContent = "Pedido #" + orderId;
+    $("#lines").innerHTML = cart.length ? cart.map(function (l, i) {
+      var it = BY[l.k];
+      return '<div class="line"><div class="qty"><button type="button" data-i="' + i + '" data-d="-1" aria-label="Quitar uno">−</button><span>' + l.qty + '</span><button type="button" data-i="' + i + '" data-d="1" aria-label="Sumar uno">+</button></div>' +
+        '<div>' + esc(it.n) + '</div><span class="line-price' + (it.p ? '' : ' tbc') + '">' + (it.p ? fmt(price(it) * l.qty) : (it.t || "Consultar")) + '</span>' +
+        '<input class="line-note" data-i="' + i + '" placeholder="Aclaración (opcional)" value="' + esc(l.note || "") + '"></div>';
+    }).join("") : '<p class="empty">Todavía no sumaste nada.</p>';
+    var h = "", dc = disc();
+    if (dc) h += '<div><span>Subtotal</span><span>' + fmt(sub()) + '</span></div><div class="disc"><span>Preventa: ' + PROMO_PCT + '% off en casitas</span><span>−' + fmt(dc) + '</span></div>';
+    h += '<div class="tot"><span>Total</span><span>' + fmt(total()) + '</span></div>';
+    if (total() > 0) h += '<div class="sena"><span>Seña para reservar (50%)</span><span>' + fmt(total() / 2) + '</span></div>';
+    $("#sums").innerHTML = h;
+    $("#tbcNote").hidden = !hasTbc();
+    fillDays(); link();
+  }
+  $("#lines").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]"); if (!b) return;
+    var l = cart[+b.dataset.i]; l.qty += +b.dataset.d;
+    if (l.qty <= 0) cart.splice(+b.dataset.i, 1);
+    save(); render(); if (!cart.length) close();
+  });
+  $("#lines").addEventListener("input", function (e) {
+    if (!e.target.matches(".line-note")) return;
+    cart[+e.target.dataset.i].note = e.target.value; save(); link();
+  });
+
+  function msg() {
+    var lines = cart.map(function (l) { var it = BY[l.k]; return "• " + l.qty + "x " + it.n + " — " + (it.p ? fmt(price(it) * l.qty) + (promoOn && it.pre ? " (precio noviembre)" : "") : (it.t || "consultar").toLowerCase()) + (l.note ? "\n   - " + l.note : ""); }).join("\n");
+    var notes = $("#notes").value.trim(), dc = disc();
+    var sums = (dc ? "Subtotal: " + fmt(sub()) + "\nPreventa " + PROMO_PCT + "% off casitas: −" + fmt(dc) + "\n" : "") +
+      "*Total: " + fmt(total()) + (hasTbc() ? " + productos a consultar" : "") + "*" + (total() > 0 ? "\n*Seña 50%: " + fmt(total() / 2) + "* (el resto al retirar)" : "");
+    return "*PEDIDO EL HORNO DE ZAUS #" + orderId + "*\n\n" + lines + "\n\n" + sums + "\n\n*Nombre:* " + $("#name").value.trim() +
+      "\n*Retiro en ZAUS:* " + $("#day").value + ", " + $("#slot").value + "\n*Seña:* " + $("#pay").value + (notes ? "\n*Aclaraciones:* " + notes : "") + "\n\n(Pedido armado en la web de El Horno)";
+  }
+  function invalid() {
+    if (!cart.length) return "Sumá al menos un producto.";
+    if (!$("#name").value.trim()) return "Poné tu nombre así sabemos de quién es el pedido.";
+    return "";
+  }
+  function link() {
+    var ok = !invalid(), a = $("#send");
+    a.setAttribute("aria-disabled", ok ? "false" : "true");
+    a.href = ok ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg()) : "#";
+  }
+  ["name", "day", "slot", "pay", "notes"].forEach(function (id) {
+    $("#" + id).addEventListener("input", function () { $("#err").textContent = ""; store.set("horno_name", $("#name").value); link(); });
+  });
+  $("#send").addEventListener("click", function (e) {
+    var v = invalid(); if (v) { e.preventDefault(); $("#err").textContent = v; return; }
+    var sent = msg();
+    setTimeout(function () {
+      cart = []; orderId = newId(); save(); render();
+      $("#lines").innerHTML = '<p class="empty">Listo. Se abrió WhatsApp con tu pedido: envialo y te confirmamos por ahí con los datos para la seña.</p>';
+      var pre = $("#preview"); pre.hidden = false; pre.textContent = sent;
+    }, 400);
+  });
+  $("#copy").addEventListener("click", function () {
+    var v = invalid(); if (v) { $("#err").textContent = v; return; }
+    var t = msg(), pre = $("#preview"), btn = $("#copy");
+    pre.hidden = false; pre.textContent = t;
+    var done = function (txt) { btn.textContent = txt; setTimeout(function () { btn.textContent = "Copiar pedido"; }, 2000); };
+    var selectPre = function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    try { navigator.clipboard.writeText(t).then(function () { done("Copiado ✓"); }, function () { selectPre(); done("Seleccionado, copialo"); }); }
+    catch (e) { selectPre(); done("Seleccionado, copialo"); }
+  });
+
+  function open() { $("#sheet").hidden = false; $("#preview").hidden = true; render(); }
+  function close() { $("#sheet").hidden = true; }
+  $("#openSheet").addEventListener("click", open);
+  $("#closeSheet").addEventListener("click", close);
+  $("#sheet").addEventListener("click", function (e) { if (e.target.id === "sheet") close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+  $("#name").value = store.get("horno_name") || "";
+  render();
+})();
+</script>
+</body>
+</html>
