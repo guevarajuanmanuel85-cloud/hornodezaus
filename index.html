@@ -15,6 +15,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3B2418">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+  /* Píxel de Meta: pegar el ID acá */
+  window.PIXEL_ID = "2396247721111930";
+  if (window.PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Pacifico&family=Grandstander:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap">
@@ -184,6 +193,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 </style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2396247721111930&ev=PageView&noscript=1" alt=""></noscript>
 
 <header class="hero">
   <span class="spark" style="left:22px;top:30px">✦</span>
@@ -393,6 +403,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   /* =========================== */
 
   var $ = function (s) { return document.querySelector(s); };
+  var px = function (ev, data) { try { if (window.fbq) fbq("track", ev, data || {}); } catch (e) {} };
   var fmt = function (n) { return "$" + Math.round(n).toLocaleString("es-AR"); };
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
   var store = {
@@ -418,6 +429,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   $("#waTop").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("¡Hola El Horno de ZAUS! Quería hacer una consulta.");
 
   /* ---- render del catálogo ---- */
+  $("#waTop").addEventListener("click", function () { px("Contact"); });
   function priceTxt(it) { if (!it.p) return it.t || "Consultar"; return (promoOn && it.pre ? '<s class="old">' + fmt(it.p) + '</s> ' : "") + fmt(price(it)); }
   function addBtn(it, big) { return '<button type="button" class="add" data-k="' + it.k + '" aria-label="Sumar ' + esc(it.n) + '">' + (big ? "Sumar al pedido" : "Sumar") + ' <span class="plus">+</span></button>'; }
   document.querySelectorAll("[data-group]").forEach(function (el) {
@@ -440,6 +452,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     if (ex) ex.qty++; else cart.push({ k: it.k, qty: 1, note: "" });
     b.classList.add("done"); setTimeout(function () { b.classList.remove("done"); }, 600);
     save(); render();
+    px("AddToCart", { content_name: it.n, content_ids: [it.k], content_type: "product", value: price(it), currency: "ARS" });
     $("#toastText").textContent = "Sumaste " + it.n + ".";
     $("#toast").hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { $("#toast").hidden = true; }, 2200);
   });
@@ -521,6 +534,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   $("#send").addEventListener("click", function (e) {
     var v = invalid(); if (v) { e.preventDefault(); $("#err").textContent = v; return; }
     var sent = msg();
+    px("Lead", { value: total(), currency: "ARS", content_name: "Pedido por WhatsApp", content_ids: cart.map(function (l) { return l.k; }), num_items: count() });
     setTimeout(function () {
       cart = []; orderId = newId(); save(); render();
       $("#lines").innerHTML = '<p class="empty">Listo. Se abrió WhatsApp con tu pedido: envialo y te confirmamos por ahí con los datos para la seña.</p>';
@@ -537,7 +551,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     catch (e) { selectPre(); done("Seleccionado, copialo"); }
   });
 
-  function open() { $("#sheet").hidden = false; $("#preview").hidden = true; render(); }
+  function open() { $("#sheet").hidden = false; $("#preview").hidden = true; render(); px("InitiateCheckout", { value: total(), currency: "ARS", num_items: count() }); }
   function close() { $("#sheet").hidden = true; }
   $("#openSheet").addEventListener("click", open);
   $("#closeSheet").addEventListener("click", close);
