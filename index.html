@@ -93,6 +93,12 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 .list { margin-top: 6px; }
 .row { padding-block: 14px; border-bottom: 1px dotted rgba(59,36,24,.35); display: grid; gap: 8px; }
 .row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.sizes { display: grid; gap: 2px; margin-top: 4px; }
+.sz { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 10px; padding-block: 6px; border-top: 1px dashed rgba(59,36,24,.18); }
+.sz .g { font-weight: 800; font-size: 13px; letter-spacing: .06em; color: var(--gold-d); }
+.sz .p { font-size: 17px; }
+.card .sz .add { background: transparent; color: var(--ink); border-color: var(--line); padding: 5px 14px; }
+.card .ttl { font-weight: 800; font-size: 20px; }
 .row b { font-weight: 800; font-size: 18px; letter-spacing: -.01em; line-height: 1.2; }
 .row .p { font-weight: 800; font-size: 19px; color: var(--pink-d); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .old { color: var(--muted); font-weight: 600; font-size: .78em; text-decoration-thickness: 2px; }
@@ -240,21 +246,21 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 <section class="wrap band" id="pan-dulce" style="padding-top:8px">
   <div class="gallery" aria-label="Fotos y videos del pan dulce">
     <figure><img src="pd-duo.jpg" alt="Pan dulce de pistacho y pan dulce de Nutella con sus cajas navideñas" loading="lazy" style="object-position:50% 60%"><span class="num" style="position:absolute;top:14px;right:18px;color:var(--cream);font-family:var(--f-hand);font-weight:700;font-size:18px">03</span><figcaption><span class="kicker">Simples y rellenos</span><b>Pan dulce</b></figcaption></figure>
-    <figure><video src="pd-nutella.mp4" poster="pd-nutella-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce relleno de Nutella, bañado en chocolate semiamargo con avellanas caramelizadas"></video><figcaption><span class="kicker">Relleno · 700 g</span><b>Nutella</b></figcaption></figure>
+    <figure><video src="pd-nutella.mp4" poster="pd-nutella-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce relleno de Nutella, bañado en chocolate semiamargo con avellanas caramelizadas"></video><figcaption><span class="kicker">Relleno · 350 g y 700 g</span><b>Nutella</b></figcaption></figure>
     <figure><video src="pd-pistacho.mp4" poster="pd-pistacho-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce bañado en chocolate blanco con pistachos"></video><figcaption><span class="kicker">Chocolate blanco</span><b>Pistacho</b></figcaption></figure>
     <figure><img src="pd-nutella-foto.jpg" alt="Pan dulce de Nutella con las cajas navideñas atrás" loading="lazy"><figcaption><span class="kicker">Todos en caja navideña</span><b>Para regalar</b></figcaption></figure>
   </div>
   <p class="swipe">Deslizá para ver más →</p>
-  <div class="head"><h2>Pan <span class="script">dulce</span></h2><p class="kicker">Simples · 500 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
+  <div class="head"><h2>Pan <span class="script">dulce</span></h2><p class="kicker">Simples · 250 g y 500 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
   <div class="list" data-group="pdsimples"></div>
-  <div class="head"><h2>Pan dulce <span class="script">relleno</span></h2><p class="kicker">Rellenos · 700 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
+  <div class="head"><h2>Pan dulce <span class="script">relleno</span></h2><p class="kicker">Rellenos · 350 g y 700 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
   <div class="cards" data-group="pdrellenos"></div>
   <p class="note"><b>Todos en caja navideña.</b></p>
 </section>
 
 <section class="wrap band" id="decorar" style="padding-top:8px">
   <div class="cover"><img src="casita.jpg" alt="Casita de jengibre decorada con glasé y confites de colores" loading="lazy"><span class="num">04</span><div class="txt"><p class="kicker">Casitas y galletitas</p><p class="t">Para decorar</p></div></div>
-  <div class="head"><h2>Para <span class="script">decorar</span></h2><p class="kicker">Kit casita de jengibre</p><p class="row d" style="border:0;padding:0">7 piezas horneadas + arbolito, glasé blanco, rojo y verde, confites, granas e instrucciones. A mayor tamaño, más glasé y confites.</p></div>
+  <div class="head"><h2>Para <span class="script">decorar</span></h2><p class="kicker">Kit casita de jengibre</p><p class="row d" style="border:0;padding:0">7 piezas horneadas, glasé blanco, rojo y verde, confites, granas e instrucciones. A mayor tamaño, más glasé y confites.</p></div>
   <div class="list" data-group="casitas"></div>
   <div class="head" style="margin-top:22px"><p class="kicker">Galletitas navideñas</p></div>
   <div class="list" data-group="galletitas"></div>
@@ -377,17 +383,17 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     tortas: [
       { n: "Torta a pedido", s: "Tortas", d: "Elegí tamaño y relleno y te pasamos el precio.", p: 0, t: "A cotizar" }],
     pdsimples: [
-      { n: "Pan dulce chips de chocolate (500 g)", s: "Chips de chocolate", d: "Baño de chocolate y chips.", p: 20000, pre: 18000, xmas: 1 },
-      { n: "Pan dulce chips y frutos secos (500 g)", s: "Chips y frutos secos", d: "Baño de chocolate y frutos secos.", p: 20000, pre: 18000, xmas: 1 },
-      { n: "Pan dulce naranja y chocolate (500 g)", s: "Naranja y chocolate", d: "Baño de chocolate y naranja confitada.", p: 20000, pre: 18000, xmas: 1 },
-      { n: "Pan dulce frutos secos (500 g)", s: "Frutos secos", d: "Glasé y frutos secos.", p: 20000, pre: 18000, xmas: 1 },
-      { n: "Pan dulce frutos secos y frutas abrillantadas (500 g)", s: "Frutos secos y frutas abrillantadas", d: "Glasé y frutos secos.", p: 20000, pre: 18000, xmas: 1 },
-      { n: "Pan dulce pistacho y chocolate blanco (500 g)", s: "Pistacho y chocolate blanco", d: "Baño de chocolate blanco y pistachos.", p: 25000, pre: 23000, xmas: 1 }],
+      { n: "Pan dulce chips de chocolate", s: "Chips de chocolate", d: "Baño de chocolate y chips.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
+      { n: "Pan dulce chips y frutos secos", s: "Chips y frutos secos", d: "Baño de chocolate y frutos secos.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
+      { n: "Pan dulce naranja y chocolate", s: "Naranja y chocolate", d: "Baño de chocolate y naranja confitada.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
+      { n: "Pan dulce frutos secos", s: "Frutos secos", d: "Glasé y frutos secos.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
+      { n: "Pan dulce frutos secos y frutas abrillantadas", s: "Frutos secos y frutas abrillantadas", d: "Glasé, frutos secos y frutas.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
+      { n: "Pan dulce pistacho y chocolate blanco", s: "Pistacho y chocolate blanco", d: "Baño de chocolate blanco y pistachos.", v: [["250 g", 15000, 13000], ["500 g", 25000, 23000]], xmas: 1 }],
     pdrellenos: [
-      { n: "Pan dulce relleno de Nutella (700 g)", s: "Nutella", d: "Chips y avellanas, ganache de Nutella, baño semiamargo y avellanas caramelizadas.", p: 29000, pre: 27000, xmas: 1, img: "pd-nutella-card.jpg" },
-      { n: "Pan dulce relleno de chocolate (700 g)", s: "Chocolate", d: "Chips de chocolate, ganache de chocolate, baño semiamargo y más chips.", p: 27000, pre: 25000, xmas: 1 },
-      { n: "Pan dulce relleno de pistacho (700 g)", s: "Pistacho", d: "Pistachos y chocolate blanco, ganache de pistacho, baño de chocolate blanco y pistachos.", p: 34000, pre: 32000, xmas: 1, img: "pd-pistacho-card.jpg" },
-      { n: "Pan dulce relleno de dulce de leche (700 g)", s: "Dulce de leche", d: "Frutos secos, relleno de dulce de leche, glasé y frutos secos.", p: 27000, pre: 25000, xmas: 1 }],
+      { n: "Pan dulce relleno de Nutella", s: "Nutella", d: "Chips y avellanas, ganache de Nutella, baño semiamargo y avellanas caramelizadas.", v: [["350 g", 17000, 15000], ["700 g", 29000, 27000]], xmas: 1, img: "pd-nutella-card.jpg" },
+      { n: "Pan dulce relleno de chocolate", s: "Chocolate", d: "Chips de chocolate, ganache de chocolate, baño semiamargo y más chips.", v: [["350 g", 16000, 14000], ["700 g", 27000, 25000]], xmas: 1 },
+      { n: "Pan dulce relleno de pistacho", s: "Pistacho", d: "Pistachos y chocolate blanco, ganache de pistacho, baño de chocolate blanco y pistachos.", v: [["350 g", 20000, 18000], ["700 g", 34000, 32000]], xmas: 1, img: "pd-pistacho-card.jpg" },
+      { n: "Pan dulce relleno de dulce de leche", s: "Dulce de leche", d: "Frutos secos, relleno de dulce de leche, glasé y frutos secos.", v: [["350 g", 16000, 14000], ["700 g", 27000, 25000]], xmas: 1 }],
     casitas: [
       { n: "Kit casita de jengibre chica", s: "Casita chica", d: "", p: 12000, xmas: 1, casita: 1 },
       { n: "Kit casita de jengibre mediana", s: "Casita mediana", d: "", p: 16000, xmas: 1, casita: 1 },
@@ -396,8 +402,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
       { n: "Caja x6 galletitas para decorar", s: "Caja x6 para decorar", d: "6 galletitas con motivos navideños, glasé, confites y granas.", p: 7000, xmas: 1 },
       { n: "Caja x12 galletitas para decorar", s: "Caja x12 para decorar", d: "12 galletitas, glasé, confites y granas.", p: 12000, xmas: 1 },
       { n: "+6 galletitas con tu casita", d: "Agregado al kit de casita.", p: 5000, xmas: 1 },
-      { n: "Caja x6 galletitas decoradas", d: "Listas para regalar.", p: 9000, xmas: 1 },
-      { n: "Kit arbolito para decorar", d: "", p: 3500, xmas: 1 }],
+      { n: "Caja x6 galletitas decoradas", d: "Listas para regalar.", p: 9000, xmas: 1 }],
     empresas: [ { n: "Cajas para empresas / regalos", d: "", p: 0, t: "A cotizar" } ]
   };
   /* =========================== */
@@ -411,7 +416,11 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   var BY = {};
-  Object.keys(G).forEach(function (g) { G[g].forEach(function (it, i) { it.k = g + "-" + i; BY[it.k] = it; }); });
+  Object.keys(G).forEach(function (g) { G[g].forEach(function (it, i) {
+    it.k = g + "-" + i;
+    if (it.v) it.vars = it.v.map(function (v, j) { var x = { n: it.n + " (" + v[0] + ")", g: v[0], p: v[1], pre: v[2], xmas: it.xmas, k: it.k + "-" + j }; BY[x.k] = x; return x; });
+    else BY[it.k] = it;
+  }); });
   var cart = (store.get("horno_cart3") || []).filter(function (l) { return BY[l.k]; });
   var newId = function () { return "H-" + Math.floor(1000 + Math.random() * 9000); };
   var orderId = store.get("horno_oid") || newId();
@@ -437,6 +446,10 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     el.innerHTML = G[g].map(function (it) {
       var title = esc(it.s || it.n);
       var promo = it.casita && promoOn ? '<span class="tag">' + PROMO_PCT + '% off preventa</span>' : '';
+      var sizes = it.vars ? '<div class="sizes">' + it.vars.map(function (x) { return '<div class="sz"><span class="g">' + x.g + '</span><span class="p">' + priceTxt(x) + '</span>' + addBtn(x) + '</div>'; }).join("") + '</div>' : '';
+      if (it.vars && cards) return '<article class="card">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.n) + '" loading="lazy">' : '') +
+        '<div class="in"><b class="ttl">' + title + '</b><p class="d">' + esc(it.d) + '</p>' + sizes + '</div></article>';
+      if (it.vars) return '<div class="row"><b>' + title + '</b><p class="d">' + esc(it.d) + '</p>' + sizes + '</div>';
       if (cards) return '<article class="card">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.n) + '" loading="lazy">' : '') +
         '<div class="in"><div class="top"><b>' + title + '</b><span class="p">' + priceTxt(it) + '</span></div><p class="d">' + esc(it.d) + '</p>' + addBtn(it, true) + '</div></article>';
       return '<div class="row"><div class="top"><b>' + title + '</b><span class="p">' + priceTxt(it) + '</span></div>' + (it.d ? '<p class="d">' + esc(it.d) + '</p>' : '') +
