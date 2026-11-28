@@ -445,7 +445,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     var g = el.dataset.group, cards = el.classList.contains("cards");
     el.innerHTML = G[g].map(function (it) {
       var title = esc(it.s || it.n);
-      var promo = it.casita && promoOn ? '<span class="tag">' + PROMO_PCT + '% off preventa</span>' : '';
+      var promo = it.casita && promoOn ? '<span class="tag">' + PROMO_PCT + '% off ya aplicado</span>' : '';
       var sizes = it.vars ? '<div class="sizes">' + it.vars.map(function (x) { return '<div class="sz"><span class="g">' + x.g + '</span><span class="p">' + priceTxt(x) + '</span>' + addBtn(x) + '</div>'; }).join("") + '</div>' : '';
       if (it.vars && cards) return '<article class="card">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.n) + '" loading="lazy">' : '') +
         '<div class="in"><b class="ttl">' + title + '</b><p class="d">' + esc(it.d) + '</p>' + sizes + '</div></article>';
@@ -489,7 +489,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   /* ---- comanda ---- */
   function save() { store.set("horno_cart3", cart); store.set("horno_oid", orderId); }
   function sub() { return cart.reduce(function (s, l) { return s + price(BY[l.k]) * l.qty; }, 0); }
-  function disc() { return promoOn ? cart.reduce(function (s, l) { var it = BY[l.k]; return s + (it.casita ? it.p * l.qty * PROMO_PCT / 100 : 0); }, 0) : 0; }
+  function disc() { return 0; }  // el precio de las casitas ya tiene el 15% off aplicado
   function total() { return sub() - disc(); }
   function count() { return cart.reduce(function (s, l) { return s + l.qty; }, 0); }
   function hasTbc() { return cart.some(function (l) { return !BY[l.k].p; }); }
