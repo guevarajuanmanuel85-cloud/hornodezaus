@@ -61,17 +61,23 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 .btn:focus-visible, .add:focus-visible, .qty button:focus-visible, .nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* Portada */
-.hero { background: var(--brown); color: var(--cream); position: relative; overflow: hidden; padding-block: 40px 36px; }
+.hero { background: var(--brown); color: var(--cream); position: relative; overflow: hidden; padding-block: 0 36px; }
 .hero::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -160px; top: -150px; background: radial-gradient(circle, rgba(185,138,62,.35), transparent 70%); }
 .spark { position: absolute; color: var(--pink); font-size: 26px; line-height: 1; }
 .sun { position: absolute; color: var(--gold); font-size: 34px; line-height: 1; }
 .hero .wrap { position: relative; display: grid; gap: 16px; justify-items: center; text-align: center; }
+.cover-pg { position: relative; max-width: 560px; margin: 0 auto 26px; aspect-ratio: 4 / 5; max-height: 86vh; display: grid; grid-template-rows: 1fr auto; padding: 0 22px 22px; }
+.cover-pg .inner { display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; padding-top: 30px; }
+.cover-pg .st { position: absolute; display: block; }
+.cover-pg .st svg { display: block; width: 100%; height: auto; }
+.badge { width: 150px; height: auto; display: block; margin-bottom: 34px; }
+.pfoot { font-weight: 800; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,235,224,.85); text-align: center; }
 .logo { display: grid; justify-items: center; gap: 12px; line-height: 1; }
 .mark { width: 104px; height: 104px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; align-content: center; gap: 7px; box-shadow: 0 0 0 4px rgba(244,235,224,.12); }
 .mark .h { font-family: var(--f-serif); font-weight: 800; font-size: 60px; line-height: .8; color: var(--brown); }
 .mark .dots i { width: 12px; height: 12px; }
 .hero .kicker { color: var(--gold); font-size: 16px; }
-.hero h1 { font-family: var(--f-script); font-weight: 400; color: var(--pink); font-size: 50px; line-height: 1.15; margin: -4px 0 0; }
+.hero h1 { font-family: var(--f-script); font-weight: 400; color: var(--pink); font-size: clamp(50px, 15vw, 72px); line-height: 1.15; margin: -4px 0 0; }
 .hero p.sub { color: rgba(244,235,224,.85); font-size: 16px; }
 .hero-photo { width: 100%; border-radius: 22px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 70%; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
 .cta { display: grid; gap: 10px; width: 100%; }
@@ -80,11 +86,15 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 .promo { background: var(--pink); color: var(--brown); border-radius: 18px; padding: 14px 18px; font-size: 15px; text-align: left; width: 100%; }
 
 /* Portadas de sección */
-.cover { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3.4; background: var(--brown); color: var(--cream); }
+.cover { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--brown); color: var(--cream); }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,24,16,.25) 0%, transparent 30%, transparent 45%, rgba(59,36,24,.95) 100%); }
 .cover .num { position: absolute; top: 14px; right: 18px; z-index: 1; font-family: var(--f-hand); font-weight: 700; font-size: 18px; }
 .cover .txt { position: absolute; left: 20px; right: 20px; bottom: 16px; z-index: 1; }
+.cover .brand { position: absolute; top: 14px; left: 18px; z-index: 1; font-family: var(--f-serif); font-weight: 800; font-size: 19px; color: var(--cream); display: flex; align-items: center; gap: 7px; }
+.cover .brand svg { width: 38px; height: auto; }
+.cover .brand small { font-size: 10px; font-weight: 500; color: var(--gold); }
+.cover .cfoot { font-weight: 800; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,235,224,.85); margin-top: 6px; }
 .cover .kicker { color: var(--gold); }
 .cover .t { font-family: var(--f-script); color: var(--pink); font-size: 52px; line-height: 1.2; }
 
@@ -93,6 +103,14 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 .list { margin-top: 6px; }
 .row { padding-block: 14px; border-bottom: 1px dotted rgba(59,36,24,.35); display: grid; gap: 8px; }
 .row .top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.vt-head { display: grid; grid-template-columns: 1fr 84px 84px; gap: 8px; padding: 10px 0 8px; border-bottom: 2px solid var(--brown); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.vt-head span:not(:first-child) { text-align: right; color: var(--ink); letter-spacing: 0; font-size: 15px; text-transform: none; }
+.vrow { display: grid; grid-template-columns: 1fr 84px 84px; gap: 8px; align-items: center; padding: 14px 0; border-bottom: 1px dotted rgba(59,36,24,.35); }
+.vrow b { font-weight: 800; font-size: 17px; letter-spacing: -.01em; line-height: 1.2; display: block; }
+.vrow .d { margin: 4px 0 0; color: #5E4A3D; font-size: 13.5px; line-height: 1.4; }
+.vrow .c { display: grid; justify-items: end; gap: 6px; }
+.vrow .c .p { font-weight: 800; font-size: 18px; color: var(--pink-d); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vrow .add { padding: 3px 10px; min-height: 30px; font-size: 12px; }
 .sizes { display: grid; gap: 2px; margin-top: 4px; }
 .sz { display: grid; grid-template-columns: 58px 1fr auto; align-items: center; gap: 10px; padding-block: 6px; border-top: 1px dashed rgba(59,36,24,.18); }
 .sz .g { font-weight: 800; font-size: 13px; letter-spacing: .06em; color: var(--gold-d); }
@@ -202,14 +220,20 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2396247721111930&ev=PageView&noscript=1" alt=""></noscript>
 
 <header class="hero">
-  <span class="spark" style="left:22px;top:30px">✦</span>
-  <span class="sun" style="right:28px;top:110px" aria-hidden="true">✺</span>
+  <div class="cover-pg">
+    <span class="st" style="left:12%;top:16%;width:34px;color:var(--pink)"><svg viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z" fill="currentColor"/></svg></span>
+    <span class="sun" style="right:10%;top:20%" aria-hidden="true">✺</span>
+    <span class="st" style="right:12%;bottom:17%;width:26px;color:var(--pink)"><svg viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z" fill="currentColor"/></svg></span>
+    <span class="st" style="left:14%;bottom:12%;width:16px;color:var(--cream)"><svg viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z" fill="currentColor"/></svg></span>
+    <div class="inner">
+      <div class="logo" aria-label="El Horno de ZAUS"><svg class="badge" viewBox="0 0 220 84" aria-hidden="true"><rect x="5" y="5" width="210" height="74" rx="18" fill="none" stroke="#F4EBE0" stroke-width="7"/><g fill="#B98A3E"><circle cx="57" cy="42" r="23"/><circle cx="110" cy="42" r="23"/><circle cx="163" cy="42" r="23"/></g><g fill="#3B2418"><circle cx="50" cy="36" r="3.4"/><circle cx="62" cy="40" r="3.4"/><circle cx="54" cy="50" r="3.4"/><circle cx="103" cy="36" r="3.4"/><circle cx="115" cy="40" r="3.4"/><circle cx="107" cy="50" r="3.4"/><circle cx="156" cy="36" r="3.4"/><circle cx="168" cy="40" r="3.4"/><circle cx="160" cy="50" r="3.4"/></g></svg></div>
+      <p class="kicker">El Horno de ZAUS</p>
+      <h1>Hacé tu pedido</h1>
+      <p class="sub">Pastelería por encargo · Navidad 2026</p>
+    </div>
+    <p class="pfoot">Retiro en Lascano 5248 · Envíos en CABA</p>
+  </div>
   <div class="wrap">
-    <div class="logo" aria-label="El Horno de ZAUS"><span class="mark" aria-hidden="true"><span class="h">h</span><span class="dots"><i></i><i></i><i></i></span></span></div>
-    <p class="kicker">El Horno de ZAUS</p>
-    <h1>Hacé tu pedido</h1>
-    <p class="sub">Pastelería por encargo · Navidad 2026</p>
-    <img class="hero-photo" src="pd-duo.jpg" alt="Dos pan dulces de El Horno de ZAUS: uno bañado en chocolate blanco con pistachos y otro bañado en chocolate semiamargo con avellanas caramelizadas">
     <nav class="nav" aria-label="Secciones">
       <a href="#pan-dulce">Pan dulce</a><a href="#decorar">Para decorar</a><a href="#cookies">Cookies</a><a href="#postres">Postres</a>
     </nav>
@@ -222,22 +246,23 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 </header>
 
 <section class="wrap band" id="pan-dulce">
+  <div class="cover"><img src="pd-duo.jpg" alt="Pan dulce de pistacho y pan dulce de Nutella con sus cajas navideñas" style="object-position:50% 40%"><span class="brand"><svg viewBox="0 0 220 84" aria-hidden="true"><rect x="5" y="5" width="210" height="74" rx="18" fill="none" stroke="#F4EBE0" stroke-width="7"/><g fill="#B98A3E"><circle cx="57" cy="42" r="23"/><circle cx="110" cy="42" r="23"/><circle cx="163" cy="42" r="23"/></g><g fill="#3B2418"><circle cx="50" cy="36" r="3.4"/><circle cx="62" cy="40" r="3.4"/><circle cx="54" cy="50" r="3.4"/><circle cx="103" cy="36" r="3.4"/><circle cx="115" cy="40" r="3.4"/><circle cx="107" cy="50" r="3.4"/><circle cx="156" cy="36" r="3.4"/><circle cx="168" cy="40" r="3.4"/><circle cx="160" cy="50" r="3.4"/></g></svg>horno <small>de ZAUS</small></span><span class="num">01</span><div class="txt"><p class="kicker">Simples y rellenos</p><p class="t">Pan dulce</p><p class="cfoot">El Horno de ZAUS · Catálogo Navidad 2026</p></div></div>
+  <div class="head"><h2>Pan <span class="script">dulce</span></h2><p class="kicker">Simples</p></div>
+  <div class="list vtable" data-group="pdsimples"></div>
+  <div class="head"><h2>Pan dulce <span class="script">relleno</span></h2><p class="kicker">Rellenos</p></div>
+  <div class="list vtable" data-group="pdrellenos"></div>
+  <p class="note">Todos en caja navideña.</p>
+  <div style="height:18px"></div>
   <div class="gallery" aria-label="Fotos y videos del pan dulce">
-    <figure><img src="pd-duo.jpg" alt="Pan dulce de pistacho y pan dulce de Nutella con sus cajas navideñas" loading="lazy" style="object-position:50% 60%"><span class="num" style="position:absolute;top:14px;right:18px;color:var(--cream);font-family:var(--f-hand);font-weight:700;font-size:18px">01</span><figcaption><span class="kicker">Simples y rellenos</span><b>Pan dulce</b></figcaption></figure>
     <figure><video src="pd-nutella.mp4" poster="pd-nutella-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce relleno de Nutella, bañado en chocolate semiamargo con avellanas caramelizadas"></video><figcaption><span class="kicker">Relleno · 350 g y 700 g</span><b>Nutella</b></figcaption></figure>
     <figure><video src="pd-pistacho.mp4" poster="pd-pistacho-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce bañado en chocolate blanco con pistachos"></video><figcaption><span class="kicker">Chocolate blanco</span><b>Pistacho</b></figcaption></figure>
     <figure><img src="pd-nutella-foto.jpg" alt="Pan dulce de Nutella con las cajas navideñas atrás" loading="lazy"><figcaption><span class="kicker">Todos en caja navideña</span><b>Para regalar</b></figcaption></figure>
   </div>
   <p class="swipe">Deslizá para ver más →</p>
-  <div class="head"><h2>Pan <span class="script">dulce</span></h2><p class="kicker">Simples · 250 g y 500 g</p></div>
-  <div class="list" data-group="pdsimples"></div>
-  <div class="head"><h2>Pan dulce <span class="script">relleno</span></h2><p class="kicker">Rellenos · 350 g y 700 g</p></div>
-  <div class="cards" data-group="pdrellenos"></div>
-  <p class="note"><b>Todos en caja navideña.</b></p>
 </section>
 
 <section class="wrap band" id="decorar" style="padding-top:8px">
-  <div class="cover"><img src="casita.jpg" alt="Casita de jengibre decorada con glasé y confites de colores" loading="lazy"><span class="num">02</span><div class="txt"><p class="kicker">Casitas y galletitas</p><p class="t">Para decorar</p></div></div>
+  <div class="cover"><img src="casita.jpg" alt="Casita de jengibre decorada con glasé y confites de colores" loading="lazy"><span class="brand"><svg viewBox="0 0 220 84" aria-hidden="true"><rect x="5" y="5" width="210" height="74" rx="18" fill="none" stroke="#F4EBE0" stroke-width="7"/><g fill="#B98A3E"><circle cx="57" cy="42" r="23"/><circle cx="110" cy="42" r="23"/><circle cx="163" cy="42" r="23"/></g><g fill="#3B2418"><circle cx="50" cy="36" r="3.4"/><circle cx="62" cy="40" r="3.4"/><circle cx="54" cy="50" r="3.4"/><circle cx="103" cy="36" r="3.4"/><circle cx="115" cy="40" r="3.4"/><circle cx="107" cy="50" r="3.4"/><circle cx="156" cy="36" r="3.4"/><circle cx="168" cy="40" r="3.4"/><circle cx="160" cy="50" r="3.4"/></g></svg>horno <small>de ZAUS</small></span><span class="num">02</span><div class="txt"><p class="kicker">Casitas y galletitas</p><p class="t">Para decorar</p><p class="cfoot">El Horno de ZAUS · Catálogo Navidad 2026</p></div></div>
   <div class="head"><h2>Para <span class="script">decorar</span></h2><p class="kicker">Kit casita de jengibre</p><p class="row d" style="border:0;padding:0">7 piezas horneadas, glasé blanco, rojo y verde, confites, granas e instrucciones. A mayor tamaño, más glasé y confites.</p></div>
   <div class="list" data-group="casitas"></div>
   <div class="head" style="margin-top:22px"><p class="kicker">Galletitas navideñas</p></div>
@@ -245,7 +270,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 </section>
 
 <section class="wrap band" id="cookies" style="padding-top:8px">
-  <div class="cover"><img src="cookie-cut.jpg" alt="Cookie XL partida al medio, con chocolate derretido adentro"><span class="num">03</span><div class="txt"><p class="kicker">Gigantes y rellenas</p><p class="t">Cookies</p></div></div>
+  <div class="cover"><img src="cookie-cut.jpg" alt="Cookie XL partida al medio, con chocolate derretido adentro"><span class="brand"><svg viewBox="0 0 220 84" aria-hidden="true"><rect x="5" y="5" width="210" height="74" rx="18" fill="none" stroke="#F4EBE0" stroke-width="7"/><g fill="#B98A3E"><circle cx="57" cy="42" r="23"/><circle cx="110" cy="42" r="23"/><circle cx="163" cy="42" r="23"/></g><g fill="#3B2418"><circle cx="50" cy="36" r="3.4"/><circle cx="62" cy="40" r="3.4"/><circle cx="54" cy="50" r="3.4"/><circle cx="103" cy="36" r="3.4"/><circle cx="115" cy="40" r="3.4"/><circle cx="107" cy="50" r="3.4"/><circle cx="156" cy="36" r="3.4"/><circle cx="168" cy="40" r="3.4"/><circle cx="160" cy="50" r="3.4"/></g></svg>horno <small>de ZAUS</small></span><span class="num">03</span><div class="txt"><p class="kicker">Gigantes y rellenas</p><p class="t">Cookies</p><p class="cfoot">El Horno de ZAUS · Catálogo Navidad 2026</p></div></div>
   <div class="head"><h2>Cookies <span class="script">XL</span></h2><p class="kicker">Sueltas · 130 g</p></div>
   <div class="list" data-group="cookies"></div>
   <div class="video"><video src="cookies.mp4" poster="cookies-poster.jpg" autoplay muted loop playsinline aria-label="Cookies de El Horno de ZAUS: pistacho y frambuesa, Ferrero, red velvet y Kinder"></video></div>
@@ -256,7 +281,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 </section>
 
 <section class="wrap band" id="postres" style="padding-top:8px">
-  <div class="cover"><img src="cheesecake.jpg" alt="Cheesecake de pistacho con ganache de pistacho y pistachos picados" loading="lazy"><span class="num">04</span><div class="txt"><p class="kicker">Cheesecakes, vasitos y más</p><p class="t">Postres</p></div></div>
+  <div class="cover"><img src="cheesecake.jpg" alt="Cheesecake de pistacho con ganache de pistacho y pistachos picados" loading="lazy"><span class="brand"><svg viewBox="0 0 220 84" aria-hidden="true"><rect x="5" y="5" width="210" height="74" rx="18" fill="none" stroke="#F4EBE0" stroke-width="7"/><g fill="#B98A3E"><circle cx="57" cy="42" r="23"/><circle cx="110" cy="42" r="23"/><circle cx="163" cy="42" r="23"/></g><g fill="#3B2418"><circle cx="50" cy="36" r="3.4"/><circle cx="62" cy="40" r="3.4"/><circle cx="54" cy="50" r="3.4"/><circle cx="103" cy="36" r="3.4"/><circle cx="115" cy="40" r="3.4"/><circle cx="107" cy="50" r="3.4"/><circle cx="156" cy="36" r="3.4"/><circle cx="168" cy="40" r="3.4"/><circle cx="160" cy="50" r="3.4"/></g></svg>horno <small>de ZAUS</small></span><span class="num">04</span><div class="txt"><p class="kicker">Cheesecakes, vasitos y más</p><p class="t">Postres</p><p class="cfoot">El Horno de ZAUS · Catálogo Navidad 2026</p></div></div>
   <div class="head"><h2>Postres <span class="script">y más</span></h2></div>
   <div class="list" data-group="postres"></div>
   <img class="photo" src="postres-plato.jpg" alt="Alfajor marplatense, cheesecake de pistacho y cookie Kinder en platos" loading="lazy">
@@ -448,13 +473,14 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   function priceTxt(it) { if (!it.p) return it.t || "Consultar"; return (promoOn && it.pre ? '<s class="old">' + fmt(it.p) + '</s> ' : "") + fmt(price(it)); }
   function addBtn(it, big) { return '<button type="button" class="add" data-k="' + it.k + '" aria-label="Sumar ' + esc(it.n) + '">' + (big ? "Sumar al pedido" : "Sumar") + ' <span class="plus">+</span></button>'; }
   document.querySelectorAll("[data-group]").forEach(function (el) {
-    var g = el.dataset.group, cards = el.classList.contains("cards");
-    el.innerHTML = G[g].map(function (it) {
+    var g = el.dataset.group, cards = el.classList.contains("cards"), vt = el.classList.contains("vtable");
+    el.innerHTML = (vt && G[g][0].v ? '<div class="vt-head"><span>Sabor</span><span>' + G[g][0].v[0][0] + '</span><span>' + G[g][0].v[1][0] + '</span></div>' : '') + G[g].map(function (it) {
       var title = esc(it.s || it.n);
       var promo = it.casita && promoOn ? '<span class="tag">' + PROMO_PCT + '% off ya aplicado</span>' : '';
       var sizes = it.vars ? '<div class="sizes">' + it.vars.map(function (x) { return '<div class="sz"><span class="g">' + x.g + '</span><span class="p">' + priceTxt(x) + '</span>' + addBtn(x) + '</div>'; }).join("") + '</div>' : '';
       if (it.vars && cards) return '<article class="card">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.n) + '" loading="lazy">' : '') +
         '<div class="in"><b class="ttl">' + title + '</b><p class="d">' + esc(it.d) + '</p>' + sizes + '</div></article>';
+      if (it.vars && vt) return '<div class="vrow"><div><b>' + title + '</b><p class="d">' + esc(it.d) + '</p></div>' + it.vars.map(function (x) { return '<div class="c"><span class="p">' + priceTxt(x) + '</span>' + addBtn(x) + '</div>'; }).join("") + '</div>';
       if (it.vars) return '<div class="row"><b>' + title + '</b><p class="d">' + esc(it.d) + '</p>' + sizes + '</div>';
       if (cards) return '<article class="card">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.n) + '" loading="lazy">' : '') +
         '<div class="in"><div class="top"><b>' + title + '</b><span class="p">' + priceTxt(it) + '</span></div><p class="d">' + esc(it.d) + '</p>' + addBtn(it, true) + '</div></article>';
