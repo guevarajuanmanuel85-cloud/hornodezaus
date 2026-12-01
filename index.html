@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>El Horno de ZAUS</title>
-<meta name="description" content="El Horno de ZAUS: pastelería por encargo. Cookies XL, postres, pan dulce y casitas para decorar. Pedí por WhatsApp y retirá en ZAUS, Lascano 5248, Monte Castro.">
+<meta name="description" content="El Horno de ZAUS: pastelería por encargo. Cookies XL, postres, pan dulce y casitas para decorar. Pedí por WhatsApp y retirá en ZAUS, Lascano 5248, Monte Castro, o pedí envío en CABA.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="El Horno de ZAUS · Hacé tu pedido">
-<meta property="og:description" content="Pan dulce, cookies XL, postres y casitas para decorar. Pedí por WhatsApp y retirá en ZAUS, Monte Castro.">
+<meta property="og:description" content="Pan dulce, cookies XL, postres y casitas para decorar. Pedí por WhatsApp: retiro en ZAUS, Monte Castro, o envío en CABA.">
 <meta property="og:image" content="https://hornodezaus.netlify.app/og-logo.jpg">
 <meta property="og:url" content="https://hornodezaus.netlify.app/">
 <meta property="og:image:width" content="1200">
@@ -211,18 +211,41 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     <p class="sub">Pastelería por encargo · Navidad 2026</p>
     <img class="hero-photo" src="pd-duo.jpg" alt="Dos pan dulces de El Horno de ZAUS: uno bañado en chocolate blanco con pistachos y otro bañado en chocolate semiamargo con avellanas caramelizadas">
     <nav class="nav" aria-label="Secciones">
-      <a href="#cookies">Cookies</a><a href="#postres">Postres</a><a href="#pan-dulce">Pan dulce</a><a href="#decorar">Para decorar</a>
+      <a href="#pan-dulce">Pan dulce</a><a href="#decorar">Para decorar</a><a href="#cookies">Cookies</a><a href="#postres">Postres</a>
     </nav>
-    <div class="promo"><b>Preventa Navidad:</b> 15% off en casitas y precios especiales en pan dulce reservando antes del 30/11. Todos los pedidos, con 48 h de anticipación.</div>
+    <div class="promo"><b>Navidad 2026:</b> pedidos para Navidad hasta el 22/12 y para Año Nuevo hasta el 29/12. Todos los pedidos, con 48 h de anticipación.</div>
     <div class="cta">
-      <a class="btn pink" href="#cookies">Armá tu pedido</a>
+      <a class="btn pink" href="#pan-dulce">Armá tu pedido</a>
       <a class="btn" style="color:var(--cream)" href="#como-pedis">Cómo pedís</a>
     </div>
   </div>
 </header>
 
-<section class="wrap band" id="cookies">
-  <div class="cover"><img src="cookie-cut.jpg" alt="Cookie XL partida al medio, con chocolate derretido adentro"><span class="num">01</span><div class="txt"><p class="kicker">Gigantes y rellenas</p><p class="t">Cookies</p></div></div>
+<section class="wrap band" id="pan-dulce">
+  <div class="gallery" aria-label="Fotos y videos del pan dulce">
+    <figure><img src="pd-duo.jpg" alt="Pan dulce de pistacho y pan dulce de Nutella con sus cajas navideñas" loading="lazy" style="object-position:50% 60%"><span class="num" style="position:absolute;top:14px;right:18px;color:var(--cream);font-family:var(--f-hand);font-weight:700;font-size:18px">01</span><figcaption><span class="kicker">Simples y rellenos</span><b>Pan dulce</b></figcaption></figure>
+    <figure><video src="pd-nutella.mp4" poster="pd-nutella-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce relleno de Nutella, bañado en chocolate semiamargo con avellanas caramelizadas"></video><figcaption><span class="kicker">Relleno · 350 g y 700 g</span><b>Nutella</b></figcaption></figure>
+    <figure><video src="pd-pistacho.mp4" poster="pd-pistacho-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce bañado en chocolate blanco con pistachos"></video><figcaption><span class="kicker">Chocolate blanco</span><b>Pistacho</b></figcaption></figure>
+    <figure><img src="pd-nutella-foto.jpg" alt="Pan dulce de Nutella con las cajas navideñas atrás" loading="lazy"><figcaption><span class="kicker">Todos en caja navideña</span><b>Para regalar</b></figcaption></figure>
+  </div>
+  <p class="swipe">Deslizá para ver más →</p>
+  <div class="head"><h2>Pan <span class="script">dulce</span></h2><p class="kicker">Simples · 250 g y 500 g</p></div>
+  <div class="list" data-group="pdsimples"></div>
+  <div class="head"><h2>Pan dulce <span class="script">relleno</span></h2><p class="kicker">Rellenos · 350 g y 700 g</p></div>
+  <div class="cards" data-group="pdrellenos"></div>
+  <p class="note"><b>Todos en caja navideña.</b></p>
+</section>
+
+<section class="wrap band" id="decorar" style="padding-top:8px">
+  <div class="cover"><img src="casita.jpg" alt="Casita de jengibre decorada con glasé y confites de colores" loading="lazy"><span class="num">02</span><div class="txt"><p class="kicker">Casitas y galletitas</p><p class="t">Para decorar</p></div></div>
+  <div class="head"><h2>Para <span class="script">decorar</span></h2><p class="kicker">Kit casita de jengibre</p><p class="row d" style="border:0;padding:0">7 piezas horneadas, glasé blanco, rojo y verde, confites, granas e instrucciones. A mayor tamaño, más glasé y confites.</p></div>
+  <div class="list" data-group="casitas"></div>
+  <div class="head" style="margin-top:22px"><p class="kicker">Galletitas navideñas</p></div>
+  <div class="list" data-group="galletitas"></div>
+</section>
+
+<section class="wrap band" id="cookies" style="padding-top:8px">
+  <div class="cover"><img src="cookie-cut.jpg" alt="Cookie XL partida al medio, con chocolate derretido adentro"><span class="num">03</span><div class="txt"><p class="kicker">Gigantes y rellenas</p><p class="t">Cookies</p></div></div>
   <div class="head"><h2>Cookies <span class="script">XL</span></h2><p class="kicker">Sueltas · 130 g</p></div>
   <div class="list" data-group="cookies"></div>
   <div class="video"><video src="cookies.mp4" poster="cookies-poster.jpg" autoplay muted loop playsinline aria-label="Cookies de El Horno de ZAUS: pistacho y frambuesa, Ferrero, red velvet y Kinder"></video></div>
@@ -233,7 +256,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 </section>
 
 <section class="wrap band" id="postres" style="padding-top:8px">
-  <div class="cover"><img src="cheesecake.jpg" alt="Cheesecake de pistacho con ganache de pistacho y pistachos picados" loading="lazy"><span class="num">02</span><div class="txt"><p class="kicker">Cheesecakes, vasitos y más</p><p class="t">Postres</p></div></div>
+  <div class="cover"><img src="cheesecake.jpg" alt="Cheesecake de pistacho con ganache de pistacho y pistachos picados" loading="lazy"><span class="num">04</span><div class="txt"><p class="kicker">Cheesecakes, vasitos y más</p><p class="t">Postres</p></div></div>
   <div class="head"><h2>Postres <span class="script">y más</span></h2></div>
   <div class="list" data-group="postres"></div>
   <img class="photo" src="postres-plato.jpg" alt="Alfajor marplatense, cheesecake de pistacho y cookie Kinder en platos" loading="lazy">
@@ -243,37 +266,14 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   <div class="list" data-group="tortas"></div>
 </section>
 
-<section class="wrap band" id="pan-dulce" style="padding-top:8px">
-  <div class="gallery" aria-label="Fotos y videos del pan dulce">
-    <figure><img src="pd-duo.jpg" alt="Pan dulce de pistacho y pan dulce de Nutella con sus cajas navideñas" loading="lazy" style="object-position:50% 60%"><span class="num" style="position:absolute;top:14px;right:18px;color:var(--cream);font-family:var(--f-hand);font-weight:700;font-size:18px">03</span><figcaption><span class="kicker">Simples y rellenos</span><b>Pan dulce</b></figcaption></figure>
-    <figure><video src="pd-nutella.mp4" poster="pd-nutella-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce relleno de Nutella, bañado en chocolate semiamargo con avellanas caramelizadas"></video><figcaption><span class="kicker">Relleno · 350 g y 700 g</span><b>Nutella</b></figcaption></figure>
-    <figure><video src="pd-pistacho.mp4" poster="pd-pistacho-poster.jpg" autoplay muted loop playsinline aria-label="Pan dulce bañado en chocolate blanco con pistachos"></video><figcaption><span class="kicker">Chocolate blanco</span><b>Pistacho</b></figcaption></figure>
-    <figure><img src="pd-nutella-foto.jpg" alt="Pan dulce de Nutella con las cajas navideñas atrás" loading="lazy"><figcaption><span class="kicker">Todos en caja navideña</span><b>Para regalar</b></figcaption></figure>
-  </div>
-  <p class="swipe">Deslizá para ver más →</p>
-  <div class="head"><h2>Pan <span class="script">dulce</span></h2><p class="kicker">Simples · 250 g y 500 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
-  <div class="list" data-group="pdsimples"></div>
-  <div class="head"><h2>Pan dulce <span class="script">relleno</span></h2><p class="kicker">Rellenos · 350 g y 700 g</p><span class="prepill" data-pre hidden>Precio noviembre · comprando hasta el 30/11</span></div>
-  <div class="cards" data-group="pdrellenos"></div>
-  <p class="note"><b>Todos en caja navideña.</b></p>
-</section>
-
-<section class="wrap band" id="decorar" style="padding-top:8px">
-  <div class="cover"><img src="casita.jpg" alt="Casita de jengibre decorada con glasé y confites de colores" loading="lazy"><span class="num">04</span><div class="txt"><p class="kicker">Casitas y galletitas</p><p class="t">Para decorar</p></div></div>
-  <div class="head"><h2>Para <span class="script">decorar</span></h2><p class="kicker">Kit casita de jengibre</p><p class="row d" style="border:0;padding:0">7 piezas horneadas, glasé blanco, rojo y verde, confites, granas e instrucciones. A mayor tamaño, más glasé y confites.</p></div>
-  <div class="list" data-group="casitas"></div>
-  <div class="head" style="margin-top:22px"><p class="kicker">Galletitas navideñas</p></div>
-  <div class="list" data-group="galletitas"></div>
-</section>
-
 <section class="how band" id="como-pedis">
   <div class="wrap">
     <p class="kicker">¿Cómo pedís?</p>
     <h2>Hacé tu pedido</h2>
     <div class="step"><span class="n">1</span><div><b>Armalo acá y mandalo por WhatsApp</b><span>Con 48 h de anticipación. Sumá lo que quieras y se abre WhatsApp con el pedido escrito.</span></div></div>
-    <div class="step"><span class="n">2</span><div><b>Reservá con el 50%</b><span>Y el resto, cuando retirás.</span></div></div>
-    <div class="step"><span class="n">3</span><div><b>Retirá en ZAUS</b><span>Lascano 5248, Monte Castro.</span></div></div>
-    <div class="promo"><b>Preventa Navidad:</b> 15% off en casitas y precios especiales en pan dulce reservando antes del 30/11. Todos los pedidos, con 48 h de anticipación.</div>
+    <div class="step"><span class="n">2</span><div><b>Reservá con el 50%</b><span>Y el resto, al retirar.</span></div></div>
+    <div class="step"><span class="n">3</span><div><b>Retiro o envío</b><span>Retirá en ZAUS (Lascano 5248) o mandá una moto a buscarlo. Envíos en CABA a coordinar.</span></div></div>
+    <div class="promo"><b>Navidad 2026:</b> pedidos para Navidad hasta el 22/12 y para Año Nuevo hasta el 29/12. Todos los pedidos, con 48 h de anticipación.</div>
   </div>
 </section>
 
@@ -290,7 +290,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   <div class="where">
     <p class="kicker">Dónde retirás</p>
     <p class="addr">En ZAUS, Lascano 5248, Monte Castro</p>
-    <p class="small">Esquina pasaje José Verdi, a una cuadra de Av. Álvarez Jonte. Solo retiro en el local.</p>
+    <p class="small">Esquina pasaje José Verdi, a una cuadra de Av. Álvarez Jonte. También podés mandar una moto a buscarlo, y hacemos envíos en CABA a coordinar.</p>
     <a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=ZAUS%20Lascano%205248%20Monte%20Castro%20CABA" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       Cómo llegar
@@ -306,7 +306,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 <footer class="site-foot">
   <span class="mark" aria-hidden="true"><span class="h">h</span><span class="dots"><i></i><i></i><i></i></span></span>
   <a href="https://www.instagram.com/hornodezaus/" target="_blank" rel="noopener">@hornodezaus · Pedidos por WhatsApp</a>
-  <span>Retiro en ZAUS · Lascano 5248, Monte Castro</span>
+  <span>Retiro en Lascano 5248 · Envíos en CABA</span>
 </footer>
 
 <div class="toast" id="toast" role="status" hidden><div id="toastText"></div></div>
@@ -320,17 +320,23 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     </div>
     <div id="lines"></div>
     <div class="field"><label for="name">Tu nombre</label><input id="name" autocomplete="name" placeholder="Ej: Sofi García"></div>
+    <div class="field"><label for="mode">Entrega</label><select id="mode">
+      <option>Retiro en ZAUS (Lascano 5248)</option>
+      <option>Mando una moto a buscarlo</option>
+      <option>Envío en CABA (a coordinar)</option>
+    </select></div>
+    <div class="field" id="addrField" hidden><label for="addr">Dirección de envío</label><input id="addr" autocomplete="street-address" placeholder="Calle, número, piso y barrio"><small>El costo del envío lo coordinamos por WhatsApp.</small></div>
     <div class="two">
-      <div class="field"><label for="day">Día de retiro</label><select id="day"></select></div>
+      <div class="field"><label for="day">Día</label><select id="day"></select></div>
       <div class="field"><label for="slot">Horario</label><select id="slot">
         <option>10 a 14 h</option><option>14 a 18 h</option><option>18 a 22 h</option>
       </select></div>
     </div>
-    <p class="small">Todos los pedidos, con 48 h de anticipación.</p>
+    <p class="small">Todos los pedidos, con 48 h de anticipación. Navidad: hasta el 22/12 · Año Nuevo: hasta el 29/12.</p>
     <div class="field"><label for="pay">Seña del 50%</label><select id="pay">
       <option>Transferencia / Mercado Pago</option>
       <option>Efectivo en el local</option>
-    </select><small>Reservás con el 50% y el resto lo pagás cuando retirás.</small></div>
+    </select><small>Reservás con el 50% y el resto lo pagás al retirar o al recibirlo.</small></div>
     <div class="field"><label for="notes">Aclaraciones</label><textarea id="notes" placeholder="Sabores de tu caja personalizada, dedicatoria, cantidad de cajas, etc."></textarea></div>
     <div class="sums" id="sums"></div>
     <p class="tbcnote" id="tbcNote" hidden>Hay productos con precio a consultar: te lo pasamos por WhatsApp.</p>
@@ -341,7 +347,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     </a>
     <button class="btn" id="copy" type="button">Copiar pedido</button>
     <pre class="preview" id="preview" hidden></pre>
-    <p class="fine">Retiro en ZAUS, Lascano 5248. El pedido queda confirmado cuando te respondemos por WhatsApp y recibimos la seña.</p>
+    <p class="fine">Retiro en ZAUS, Lascano 5248, o envío en CABA a coordinar. El pedido queda confirmado cuando te respondemos por WhatsApp y recibimos la seña.</p>
   </div>
 </div>
 
@@ -527,13 +533,14 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     var lines = cart.map(function (l) { var it = BY[l.k]; return "• " + l.qty + "x " + it.n + " — " + (it.p ? fmt(price(it) * l.qty) + (promoOn && it.pre ? " (precio noviembre)" : "") : (it.t || "consultar").toLowerCase()) + (l.note ? "\n   - " + l.note : ""); }).join("\n");
     var notes = $("#notes").value.trim(), dc = disc();
     var sums = (dc ? "Subtotal: " + fmt(sub()) + "\nPreventa " + PROMO_PCT + "% off casitas: −" + fmt(dc) + "\n" : "") +
-      "*Total: " + fmt(total()) + (hasTbc() ? " + productos a consultar" : "") + "*" + (total() > 0 ? "\n*Seña 50%: " + fmt(total() / 2) + "* (el resto al retirar)" : "");
+      "*Total: " + fmt(total()) + (hasTbc() ? " + productos a consultar" : "") + "*" + (total() > 0 ? "\n*Seña 50%: " + fmt(total() / 2) + "* (el resto al retirar o recibir)" : "");
     return "*PEDIDO EL HORNO DE ZAUS #" + orderId + "*\n\n" + lines + "\n\n" + sums + "\n\n*Nombre:* " + $("#name").value.trim() +
-      "\n*Retiro en ZAUS:* " + $("#day").value + ", " + $("#slot").value + "\n*Seña:* " + $("#pay").value + (notes ? "\n*Aclaraciones:* " + notes : "") + "\n\n(Pedido armado en la web de El Horno)";
+      "\n*Entrega:* " + $("#mode").value + ($("#mode").selectedIndex === 2 && $("#addr").value.trim() ? " — " + $("#addr").value.trim() : "") + "\n*Día:* " + $("#day").value + ", " + $("#slot").value + "\n*Seña:* " + $("#pay").value + (notes ? "\n*Aclaraciones:* " + notes : "") + "\n\n(Pedido armado en la web de El Horno)";
   }
   function invalid() {
     if (!cart.length) return "Sumá al menos un producto.";
     if (!$("#name").value.trim()) return "Poné tu nombre así sabemos de quién es el pedido.";
+    if ($("#mode").selectedIndex === 2 && !$("#addr").value.trim()) return "Poné la dirección para el envío.";
     return "";
   }
   function link() {
@@ -541,9 +548,10 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     a.setAttribute("aria-disabled", ok ? "false" : "true");
     a.href = ok ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg()) : "#";
   }
-  ["name", "day", "slot", "pay", "notes"].forEach(function (id) {
+  ["name", "mode", "addr", "day", "slot", "pay", "notes"].forEach(function (id) {
     $("#" + id).addEventListener("input", function () { $("#err").textContent = ""; store.set("horno_name", $("#name").value); link(); });
   });
+  $("#mode").addEventListener("change", function () { $("#addrField").hidden = $("#mode").selectedIndex !== 2; link(); });
   $("#send").addEventListener("click", function (e) {
     var v = invalid(); if (v) { e.preventDefault(); $("#err").textContent = v; return; }
     var sent = msg();
