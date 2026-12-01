@@ -83,6 +83,8 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 .cta { display: grid; gap: 10px; width: 100%; }
 .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .nav a { text-decoration: none; border: 1px solid rgba(244,235,224,.3); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--cream); }
+.xmas { background: var(--pink); color: var(--brown); text-align: center; padding: 12px 18px; display: grid; gap: 2px; font-size: 14px; line-height: 1.35; position: relative; z-index: 2; }
+.xmas .xt { font-family: var(--f-script); font-size: 24px; line-height: 1.1; color: var(--brown); }
 .promo { background: var(--pink); color: var(--brown); border-radius: 18px; padding: 14px 18px; font-size: 15px; text-align: left; width: 100%; }
 
 /* Portadas de sección */
@@ -219,6 +221,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2396247721111930&ev=PageView&noscript=1" alt=""></noscript>
 
+<div class="xmas" role="note"><span class="xt">Navidad 2026</span><span>Pedidos para <b>Navidad hasta el 22/12</b> y para <b>Año Nuevo hasta el 29/12</b>. Todos con 48 h de anticipación.</span></div>
 <header class="hero">
   <div class="cover-pg">
     <span class="st" style="left:12%;top:16%;width:34px;color:var(--pink)"><svg viewBox="0 0 24 24"><path d="M12 0C12.8 7.5 16.5 11.2 24 12 16.5 12.8 12.8 16.5 12 24 11.2 16.5 7.5 12.8 0 12 7.5 11.2 11.2 7.5 12 0Z" fill="currentColor"/></svg></span>
@@ -237,7 +240,6 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     <nav class="nav" aria-label="Secciones">
       <a href="#pan-dulce">Pan dulce</a><a href="#decorar">Para decorar</a><a href="#cookies">Cookies</a><a href="#postres">Postres</a>
     </nav>
-    <div class="promo"><b>Navidad 2026:</b> pedidos para Navidad hasta el 22/12 y para Año Nuevo hasta el 29/12. Todos los pedidos, con 48 h de anticipación.</div>
     <div class="cta">
       <a class="btn pink" href="#pan-dulce">Armá tu pedido</a>
       <a class="btn" style="color:var(--cream)" href="#como-pedis">Cómo pedís</a>
@@ -381,8 +383,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
   /* ====== CONFIGURACIÓN ====== */
   var WA = "5491130001304";          // WhatsApp de El Horno: 11 3000-1304
   var LEAD_DAYS = 2;                 // días mínimos de anticipación
-  var PROMO_UNTIL = [2026, 11, 30];  // 15% off en casitas reservando hasta esta fecha
-  var PROMO_PCT = 15;
+  var PROMO_PCT = 0;
   var LAST_DAY = [2026, 12, 31];     // último día de retiro ofrecido
 
   // Cada producto: { n: nombre, d: descripción, p: precio (0 = consultar), t: texto si no hay precio, img, xmas: navideño, casita: entra en la promo, tag }
@@ -414,21 +415,21 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     tortas: [
       { n: "Torta a pedido", s: "Tortas", d: "Elegí tamaño y relleno y te pasamos el precio.", p: 0, t: "A cotizar" }],
     pdsimples: [
-      { n: "Pan dulce chips de chocolate", s: "Chips de chocolate", d: "Baño de chocolate y chips.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
-      { n: "Pan dulce chips y frutos secos", s: "Chips y frutos secos", d: "Baño de chocolate y frutos secos.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
-      { n: "Pan dulce naranja y chocolate", s: "Naranja y chocolate", d: "Baño de chocolate y naranja confitada.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
-      { n: "Pan dulce frutos secos", s: "Frutos secos", d: "Glasé y frutos secos.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
-      { n: "Pan dulce frutos secos y frutas abrillantadas", s: "Frutos secos y frutas abrillantadas", d: "Glasé, frutos secos y frutas.", v: [["250 g", 12000, 10000], ["500 g", 20000, 18000]], xmas: 1 },
-      { n: "Pan dulce pistacho y chocolate blanco", s: "Pistacho y chocolate blanco", d: "Baño de chocolate blanco y pistachos.", v: [["250 g", 15000, 13000], ["500 g", 25000, 23000]], xmas: 1 }],
+      { n: "Pan dulce chips de chocolate", s: "Chips de chocolate", d: "Baño de chocolate y chips.", v: [["250 g", 12000], ["500 g", 20000]], xmas: 1 },
+      { n: "Pan dulce chips y frutos secos", s: "Chips y frutos secos", d: "Baño de chocolate y frutos secos.", v: [["250 g", 12000], ["500 g", 20000]], xmas: 1 },
+      { n: "Pan dulce naranja y chocolate", s: "Naranja y chocolate", d: "Baño de chocolate y naranja confitada.", v: [["250 g", 12000], ["500 g", 20000]], xmas: 1 },
+      { n: "Pan dulce frutos secos", s: "Frutos secos", d: "Glasé y frutos secos.", v: [["250 g", 12000], ["500 g", 20000]], xmas: 1 },
+      { n: "Pan dulce frutos secos y frutas abrillantadas", s: "Frutos secos y frutas abrillantadas", d: "Glasé, frutos secos y frutas.", v: [["250 g", 12000], ["500 g", 20000]], xmas: 1 },
+      { n: "Pan dulce pistacho y chocolate blanco", s: "Pistacho y chocolate blanco", d: "Baño de chocolate blanco y pistachos.", v: [["250 g", 15000], ["500 g", 25000]], xmas: 1 }],
     pdrellenos: [
-      { n: "Pan dulce relleno de Nutella", s: "Nutella", d: "Chips y avellanas, ganache de Nutella, baño semiamargo y avellanas caramelizadas.", v: [["350 g", 17000, 15000], ["700 g", 29000, 27000]], xmas: 1, img: "pd-nutella-card.jpg" },
-      { n: "Pan dulce relleno de chocolate", s: "Chocolate", d: "Chips de chocolate, ganache de chocolate, baño semiamargo y más chips.", v: [["350 g", 16000, 14000], ["700 g", 27000, 25000]], xmas: 1 },
-      { n: "Pan dulce relleno de pistacho", s: "Pistacho", d: "Pistachos y chocolate blanco, ganache de pistacho, baño de chocolate blanco y pistachos.", v: [["350 g", 20000, 18000], ["700 g", 34000, 32000]], xmas: 1, img: "pd-pistacho-card.jpg" },
-      { n: "Pan dulce relleno de dulce de leche", s: "Dulce de leche", d: "Frutos secos, relleno de dulce de leche, glasé y frutos secos.", v: [["350 g", 16000, 14000], ["700 g", 27000, 25000]], xmas: 1 }],
+      { n: "Pan dulce relleno de Nutella", s: "Nutella", d: "Chips y avellanas, ganache de Nutella, baño semiamargo y avellanas caramelizadas.", v: [["350 g", 17000], ["700 g", 29000]], xmas: 1, img: "pd-nutella-card.jpg" },
+      { n: "Pan dulce relleno de chocolate", s: "Chocolate", d: "Chips de chocolate, ganache de chocolate, baño semiamargo y más chips.", v: [["350 g", 16000], ["700 g", 27000]], xmas: 1 },
+      { n: "Pan dulce relleno de pistacho", s: "Pistacho", d: "Pistachos y chocolate blanco, ganache de pistacho, baño de chocolate blanco y pistachos.", v: [["350 g", 20000], ["700 g", 34000]], xmas: 1, img: "pd-pistacho-card.jpg" },
+      { n: "Pan dulce relleno de dulce de leche", s: "Dulce de leche", d: "Frutos secos, relleno de dulce de leche, glasé y frutos secos.", v: [["350 g", 16000], ["700 g", 27000]], xmas: 1 }],
     casitas: [
-      { n: "Kit casita de jengibre chica", s: "Casita chica", d: "", p: 12000, xmas: 1, casita: 1 },
-      { n: "Kit casita de jengibre mediana", s: "Casita mediana", d: "", p: 16000, xmas: 1, casita: 1 },
-      { n: "Kit casita de jengibre grande", s: "Casita grande", d: "", p: 20000, xmas: 1, casita: 1 }],
+      { n: "Kit casita de jengibre chica", s: "Casita chica", d: "", p: 12000, xmas: 1, },
+      { n: "Kit casita de jengibre mediana", s: "Casita mediana", d: "", p: 16000, xmas: 1, },
+      { n: "Kit casita de jengibre grande", s: "Casita grande", d: "", p: 20000, xmas: 1, }],
     galletitas: [
       { n: "Caja x6 galletitas para decorar", s: "Caja x6 para decorar", d: "6 galletitas con motivos navideños, glasé, confites y granas.", p: 7000, xmas: 1 },
       { n: "Caja x12 galletitas para decorar", s: "Caja x12 para decorar", d: "12 galletitas, glasé, confites y granas.", p: 12000, xmas: 1 },
@@ -463,7 +464,7 @@ h2 .script { font-family: var(--f-script); font-weight: 400; color: var(--pink-d
     return new Date(+p.year, +p.month - 1, +p.day);
   }
   var D = function (a) { return new Date(a[0], a[1] - 1, a[2]); };
-  var promoOn = baToday() <= D(PROMO_UNTIL);
+  var promoOn = false;  // sin preventa desde diciembre
 
   function price(it) { return promoOn && it.pre ? it.pre : it.p; }
   $("#waTop").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("¡Hola El Horno de ZAUS! Quería hacer una consulta.");
